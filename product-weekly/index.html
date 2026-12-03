@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>プロダクトウォッチ — 2026年11月26日 | Ecce Fomo</title>
+<title>プロダクトウォッチ — 2026年12月3日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="プロダクトウォッチ — 2026年11月26日">
+<meta property="og:title" content="プロダクトウォッチ — 2026年12月3日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">プロダクトウォッチ</a></h1>
       <div class="masthead__meta">
-        <span>2026年11月26日（木）</span>
+        <span>2026年12月3日（木）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,89 +33,112 @@
   <h2 class="topic__title">Claude Code</h2>
 
   <article class="article">
-    <h3 class="article__headline">MCP サーバーが提供する skill を使えるようになった</h3>
+    <h3 class="article__headline">/code-review が REVIEW.md に従うようになった</h3>
     <div class="article__body">
-      <p>2.1.332 で、<strong>MCP サーバーが配布する skill</strong> を Claude Code 側で使えるようになった（beta）。これまで skill はローカルやプラグインから読み込むものだったが、MCP サーバーを足せばそのサーバーが持つ skill をそのまま呼べる。</p>
-      <p>あわせて <strong>PreSkillShellCommand hook</strong> が追加された。skill がシェルコマンドを実行する前にこの hook が走るので、外部コマンドを叩く前に確認や制御を挟める。</p>
+      <p>2.1.333 で、<code>/code-review</code> がリポジトリの<strong>既定ブランチ root の REVIEW.md</strong> に従うようになった。レビューの観点やルールをこのファイルに書いておけば、ローカルのレビューがそれに沿って動く。</p>
+      <p>続く 2.1.334 では<strong>フォルダ単位の REVIEW.md</strong> も効くようになった。ディレクトリごとに別の基準を置き、対象の場所に応じて使い分けられる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.332：MCP サーバーからの skill を beta で追加・PreSkillShellCommand hook を追加）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.333：既定ブランチ root の REVIEW.md に /code-review が従う／2.1.334：フォルダ単位の REVIEW.md をサポート）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">定期タスクと /loop が最長30日まで動くようになった</h3>
+    <h3 class="article__headline">ワークフローの1エージェントだけを途中で止められるようになった</h3>
     <div class="article__body">
-      <p>2.1.330 で、スケジュールされた定期タスクと <code>/loop</code> の継続期間が、従来の7日から<strong>最長30日</strong>に延びた。長期で回す監視・巡回タスクを、途中で切れずに流し続けられる。</p>
-      <p>2.1.329 では <code>/tasks</code> にスケジュールタスクと <code>/loop</code> の<strong>起床予定</strong>が並ぶようになり、次にいつ何が動くかを一覧で確認できる。なお旧版で保存したスケジュールタスクは、新しいセッションで登録し直す必要がある。</p>
+      <p>2.1.333 で、実行中のワークフローの中から<strong>特定の1エージェントだけ</strong>を停止できるようになった。複数のサブエージェントを並行で走らせているとき、全体を中断せずに脱線したものだけを畳める。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.330：定期タスクと /loop を最長30日に延長／2.1.329：/tasks に起床予定を表示・保存済みタスクは再登録が必要）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.333：実行中のワークフローの1エージェントを停止できる）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Code Mode が主要クラウドのターミナルでも動くようになった</h3>
+    <h3 class="article__headline">1M モデルの auto-compact が 400K 付近に早まった</h3>
     <div class="article__body">
-      <p>2.1.331 で、Claude が JavaScript を書いて自分のツールを呼ぶ <strong>Code Mode</strong> が、ターミナルセッションでも <strong>Amazon Bedrock・Google Cloud の Agent Platform・Microsoft Foundry・AWS 上の Claude Platform</strong> で動くようになった。主要クラウド基盤のターミナルからも Code Mode を使える。</p>
-      <p>同じ版で <code>claude doctor</code> に API 接続のチェックが加わり、疎通が通らないときの切り分けがしやすくなった。</p>
+      <p>2.1.334 で、1M トークン級のモデルの多くで <code>auto-compact</code> の自動しきい値が <strong>400K 付近</strong>に変わった。<code>-p</code> や SDK 実行でも同様で、会話が限界まで膨らむ前に畳まれる。段階的な展開で、まずサードパーティのプロバイダや telemetry を切った環境で有効になる。</p>
+      <p>あわせて <code>/config</code> に <strong>Auto-compact window</strong> の行が加わり、<code>/autocompact</code> が設定するサイズをその場で確認・変更できる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.331：Code Mode を Bedrock・Google Agent Platform・Microsoft Foundry・AWS 上 Claude Platform のターミナルセッションで有効化・claude doctor に API 接続チェック）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.334：1M モデルの auto-compact 自動設定を 400K 付近に変更・/config に Auto-compact window 行を追加）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>root や作業フォルダを狙う rm に確認が入るようになった</h3>
+    <h3 class="article__headline">ターミナルから claude.ai コネクタを足せるようになった</h3>
     <div class="article__body">
-      <p>2.1.330 で、root・ホーム・作業フォルダを対象にする <strong>rm コマンド</strong>の多くが、実行前に確認を求めるようになった。意図しない広範囲の削除を手前で止める。</p>
-      <p>2.1.332 では macOS の <strong>computer use の安全ルール</strong>も更新された。破壊的な操作を自動で走らせないよう、権限まわりの確認が各所で足されている。</p>
+      <p>2.1.335 で <code>claude mcp add --web</code> が加わり、リモート MCP サーバーを <strong>claude.ai のコネクタ</strong>としてターミナルから登録できるようになった（有料プラン）。</p>
+      <p>あわせて <code>/model</code>・<code>/effort</code>・<code>/mcp</code>・<code>/advisor</code>・<code>/tui</code>・<code>/color</code> の引数が <strong>Tab 補完</strong>に対応した。コマンド名だけでなく、その先の候補も打たずに選べる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.330：root・ホーム・作業フォルダ向け rm に確認を要求／2.1.332：macOS computer use の安全ルールを更新）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.335：claude mcp add --web でリモート MCP を claude.ai コネクタとして追加・スラッシュコマンド引数の Tab 補完）</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">エージェントの作業を見える化する</h2>
+  <h2 class="topic__title">Cursor が Grok Build になった</h2>
 
   <article class="article">
-    <h3 class="article__headline">Antigravity が自律実行の進捗を逐次表示するようになった</h3>
+    <h3 class="article__headline">Cursor が Grok Build に改名しエージェント画面を作り直した</h3>
     <div class="article__body">
-      <p>Google の agent-first IDE、Antigravity が、自律実行中の進捗をリアルタイムの<strong>チェックリスト</strong>で見せるようになった（v2.34.0）。補助ペインの Task タブに計画の各ステップが並び、実行中・並列中・完了がその場で分かる。各ステップを開けばツール呼び出しや差分、途中結果まで辿れる。</p>
-      <p>10〜20分かかる長い実行や、複数のサブエージェントが同時に動く場面で、ターミナル出力を拾い集めずに全体の進み具合を把握できる。無料クライアントでも使える。</p>
+      <p>コードエディタ <strong>Cursor が Grok Build に改名</strong>された（11月30日告知）。開発元は、Cursor を買収した SpaceX 傘下で Grok を手がける部門。目玉は、複数のエージェントを扱う <strong>Agents Window</strong> をゼロから作り直したことだ。VS Code の内部に依存しなくなり、読み込みが速くメモリ消費も減ったという。数十〜数百のエージェントを同時に走らせる前提で設計され、公式は3倍速い（X の告知では3〜10倍）とする。現在はオープンベータ。</p>
+      <p>他ツールからの移行用に <code>/import-claude</code> と <code>/resume-codex</code> が用意され、Claude Code や Codex の設定・セッションを引き継げる。Slack・GitHub・Linear・Jira でのメンションは、12月7日から <code>@Cursor</code> を <code>@Build</code> に切り替える必要がある。</p>
     </div>
     <details class="article__sources">
-      <summary>出典（1）</summary>
+      <summary>出典（2）</summary>
       <ul>
-        <li><a href="https://alphasignal.ai/news/google-antigravity-now-shows-live-agent-progress-as-code-writes-itself">AlphaSignal: Google Antigravity Now Shows Live Agent Progress（2026/11/24・v2.34.0・Task タブのライブチェックリスト・ステップ展開でツール呼び出しや差分・無料クライアントで利用可）</a></li>
+        <li><a href="https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window">The Next Web: SpaceX renames Cursor as Grok Build with a 3x faster agent window（11月30日告知・Agents Window を作り直し・VS Code 内部から脱却・/import-claude と /resume-codex・12月7日から @Build）</a></li>
+        <li><a href="https://winbuzzer.com/2026/12/01/cursor-becomes-grok-build-with-a-rebuilt-ai-coding-workspace-xcxwbn/">WinBuzzer: Cursor Becomes Grok Build With a Rebuilt AI Coding Workspace（エージェントワークスペースの刷新・オープンベータ）</a></li>
       </ul>
     </details>
   </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">Google Antigravity</h2>
 
   <article class="article">
-    <h3 class="article__headline">Codex CLI の TUI ワークスペースが既定になった</h3>
+    <h3 class="article__headline">Antigravity が他ツールからの利用を規約で認めた</h3>
     <div class="article__body">
-      <p>OpenAI の Codex CLI で、<strong>TUI ワークスペース</strong>が既定になった（0.171.0）。メインの会話の横に、検索できるドキュメントプレビュー・画像プレビュー・サブエージェントの記録が並び、長い作業で何が起きているかを 1 画面で追える。同じ版で <strong>GPT-6.2</strong>（Sol・Astra）がモデル一覧に加わり、Sol が既定になった。</p>
-      <p>続く 0.172.0 では、検索結果やトランスクリプトのリンクから、保存した会話やネストしたエージェントをターミナルで直接開けるようになった。</p>
+      <p>Google が Antigravity の利用規約を改め、<strong>サードパーティのツールから使う経路</strong>を明文で認めた。Agent Client Protocol 上のインターフェースから無改変のまま動かす、別のハーネスのサブエージェントとして呼ぶ、CLI をヘッドレスで回す、といった使い方が許可される。一方、OAuth トークンなど認証情報を公式ランタイムの外で使う、ランタイムを改造する、生のモデルプロキシとして外部のループに流す、といった行為は禁止のまま。</p>
+      <p>規約では違反時の措置を <strong>Antigravity の利用停止だけに狭め</strong>、Google アカウント全体には及ばないと明記した。アカウントが丸ごと無効化されたという開発者の報告が引き金になった。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（2）</summary>
+      <ul>
+        <li><a href="https://www.infoworld.com/article/4255695/google-limits-antigravity-bans-to-the-coding-tool-spells-out-banned-agent-setups.html">InfoWorld: Google limits Antigravity bans to the coding tool, spells out banned agent setups（措置を Antigravity 利用停止のみに限定・許可/禁止される構成を明示）</a></li>
+        <li><a href="https://thenewstack.io/google-antigravity-orchestration-terms/">The New Stack: Google tried to wall off its coding agent, Antigravity. Developers had other plans.（ACP 経由・サブエージェント・ヘッドレス CLI を許可）</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">Codex CLI</h2>
+
+  <article class="article">
+    <h3 class="article__headline"><span class="article__badge">続報</span>0.173 でフック失敗時にツール実行を止められるようになった</h3>
+    <div class="article__body">
+      <p>OpenAI の Codex CLI が <strong>0.173.0</strong> を出した（12月2日）。同期フックを「失敗したらブロック」に設定できるようになり、<code>PreToolUse</code> のチェックが通らなければ<strong>ツールの実行自体を止められる</strong>。危険な操作を手前で弾く用途に使える。</p>
+      <p>MCP 接続は既定で共有されるようになり、<code>initialize</code> を最初に要求する古いローカルサーバーも使える。ステータスラインの項目は左・中央・右寄せや幅いっぱいの配置を選べる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.171.0・2026/11/20：TUI ワークスペースを既定化・GPT-6.2 Sol/Astra を追加し Sol を既定に／0.172.0・2026/11/24：検索結果やトランスクリプトのリンクから会話・ネストしたエージェントを開く）</a></li>
+        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.173.0・2026/12/02：同期フックをブロック指定可能・MCP 接続を既定で共有・ステータスラインの配置を指定可能）</a></li>
       </ul>
     </details>
   </article>
