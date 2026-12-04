@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GitHub トレンド — 2026年11月27日 | Ecce Fomo</title>
+<title>GitHub トレンド — 2026年12月4日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="GitHub トレンド — 2026年11月27日">
+<meta property="og:title" content="GitHub トレンド — 2026年12月4日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,33 +23,37 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">GitHub トレンド</a></h1>
       <div class="masthead__meta">
-        <span>2026年11月27日（金）</span>
+        <span>2026年12月4日（金）</span>
         <span>過去1週間</span>
       </div>
     </header>
 
     <main class="content">
       <section class="topic">
-  <h2 class="topic__title">今週の新顔</h2>
+  <h2 class="topic__title">初登場</h2>
 
   <article class="article">
-    <h3 class="article__headline">n8n が自前の環境を持つ個人用エージェント nod を公開</h3>
+    <h3 class="article__headline">自律型ペネトレーションテスト基盤 ARTEX の国際版が出る</h3>
     <div class="article__body">
-      <p>ワークフロー自動化の n8n を作るチームによる、オープンソースの個人用 AI エージェントである。手元の PC やサーバー上で動き、Docker で用意した Linux 作業環境・Chromium・PostgreSQL を自前で抱える。Gmail・Calendar・Slack・Notion や Web をまたいで、未払い請求の催促、通話前の要約作り、試用の解約といった複数手順の用事をこなす。</p>
-      <p><strong>依頼していない操作は実行前に承認を求め</strong>、パスワードやカード番号は Vault 経由で入れてモデルに見せない。README は research preview だとし、安全判定はモデルの判断に頼るため誤りうると断る。Apache-2.0。週間で約1,200★。</p>
+      <p>LLM の多エージェントで侵入テストを自動化する基盤である。エージェントが<strong>目標を分解して実際のツールを走らせ</strong>、見つけた資産や脆弱性をグラフに記録する。Go のバックエンドに Next.js の画面を埋め込み、データは PostgreSQL に置く。中国の upstream ARTEX を引き継いだ fork で、英語を既定に韓国語・中国語・スペイン語・日本語の UI と出力を選べる。</p>
+      <p>README は認可された防御目的での利用に限ると断り、Sigma・Suricata のルールや MITRE ATT&amp;CK のレイヤー、indicator の一覧、host の初動調査スクリプトといった<strong>検知側の資料も同梱する</strong>。upstream が韓国の金融機関の情報流出に関与したとの報道も、確定ではなく報道として付記する。AGPL-3.0。週間で約650★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/n8n-io/nod">n8n-io/nod</a></li>
+        <li><a href="https://github.com/jiwoochris/artex-global">jiwoochris/artex-global</a></li>
       </ul>
     </details>
   </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">スキルとして能力を配る</h2>
 
   <article class="article">
-    <h3 class="article__headline">Obsidian 公式がエージェント向けスキル集を公開</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>Obsidian 公式スキルが Markdown や Canvas を7種で扱う</h3>
     <div class="article__body">
-      <p>ノートアプリ Obsidian の公式が出した、AI エージェントに Obsidian と各種の開いた形式を扱わせる Agent Skills の集まりである。Agent Skills 仕様に沿うので、Claude・ChatGPT・Cursor・Copilot・OpenCode など多くのエージェントで動く。Obsidian 風 Markdown の読み書き、<code>.base</code> ファイルの作成、JSON Canvas の編集、CLI やヘッドレスでの vault 同期・公開、Web ページから無駄を削った Markdown の抽出、テンプレートの一括生成など<strong>七つのスキル</strong>を収める。導入はエージェントごとに plugin の追加か <code>npx skills add</code> で行う。MIT。週間で約700★。</p>
+      <p>ノートアプリ Obsidian の公式が出した Agent Skills の集まりである。Agent Skills 仕様に沿うので Claude Code・Cursor・Copilot など多くのエージェントで動く。Obsidian 風 Markdown、<code>.base</code>、JSON Canvas の読み書きのほか、CLI やヘッドレスでの操作、Web ページから無駄を削った Markdown の抽出、template 生成を含む<strong>七つのスキル</strong>を収める。MIT。週間で約2,200★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -58,15 +62,11 @@
       </ul>
     </details>
   </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">Agent Skills が分野ごとに増える</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Web 標準スキルが 269 機能に増え AI 向け API も載る</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>Web 標準スキルが機能 277・実例 209 まで広がる</h3>
     <div class="article__body">
-      <p>コーディングエージェントに今の Web プラットフォームの知識と互換性データを与え、古い書き方から標準の API へ寄せさせるスキル集である。この repo はその内容を書き・調整し・評価するための原本で、Chrome・Edge・Firefox・MDN の各チームが共同で保守する。CSS・HTML・JavaScript にわたる<strong>269 の機能</strong>と、accessibility や性能、security、passkey を含む <strong>206 の実例</strong>を収める。WebMCP や <code>document.modelContext</code> といったブラウザ内蔵 AI 向けの新しい API も扱う。<code>npx modern-web-guidance@latest install</code> で導入する。Apache-2.0。週間で約2,200★。</p>
+      <p>コーディングエージェントに今の Web プラットフォームの知識と互換性データを与え、古い書き方を標準の API へ寄せさせるスキル集である。この repo はその内容を書き・調整し・評価するための原本で、Chrome・Edge・Firefox・MDN の各チームが保守する。CSS・HTML・JavaScript にわたる<strong>277 の機能と 209 の実例</strong>を収め、accessibility や security、性能なども扱う。Apache-2.0。週間で約1,300★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -77,9 +77,9 @@
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>動画編集スキル ffmpeg-skill が v4 で検証重視に</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>動画編集スキル ffmpeg-skill が 41 ツールを型付きで出す</h3>
     <div class="article__body">
-      <p>コーディングエージェントに、手元の FFmpeg で動画を編集させる Agent Skill である。クラウドや API キーは不要で、Claude Code・Cursor・Codex や任意の MCP client から使える。切り出し、字幕、画角変更、無音の除去、音量の正規化、HDR から SDR への変換、配信先ごとの書き出しなど<strong>42 のツール</strong>を持ち、各ツールは型付きの選択肢と機械可読の仕様を備える。最新の v4 は「調べ・編集し・測り・検証する」手順を徹底し、既定の MCP では文脈を節約するため主要な 12 ツールだけを出す。PATH に <code>ffmpeg</code> と <code>python3</code> があれば <code>npx ffmpeg-skill setup</code> で入る。MIT。週間で約3,200★。</p>
+      <p>コーディングエージェントに、手元の FFmpeg で動画を編集させる Agent Skill である。クラウドや API キーは不要で、Claude Code・Cursor・Codex などから使える。切り出し、字幕、画角変更、無音の除去、音量の正規化、書き出しといった処理を<strong>41 の型付きツール</strong>で提供し、うち 12 を stable、残りを beta とする。MCP サーバー経由でも呼べる。MIT。週間で約2,600★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -90,9 +90,9 @@
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Google Stitch と組むデザイン生成スキル集</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>Stitch 連携のデザイン生成スキルが16種に整理される</h3>
     <div class="article__body">
-      <p>Google のデザインツール Stitch の MCP サーバーと組み合わせて使う Agent Skills の集まりである。Claude Code・Cursor・Codex・Gemini CLI などのエージェントが、デザインの作成・編集や、既存のフロントエンドコードからデザインへの変換、画面から React・React Native のコード生成を行える。skill は <strong>stitch-design・stitch-build・stitch-utilities の三つの plugin</strong> にまとまり、<code>npx plugins add</code> などで導入する。使うには Stitch の MCP サーバーの設定と認証が要る。README は「Google 公式サポート製品ではない」と断る。Apache-2.0。週間で約2,600★。</p>
+      <p>Google のデザインツール Stitch の MCP サーバーと組み合わせて使う Agent Skills である。Claude Code・Cursor・Codex・Copilot などのエージェントが、デザインの作成や編集、フロントエンドコードからデザインへの変換、画面からコードの生成を行える。skill は <strong>stitch-design・stitch-build・stitch-utilities の三つの plugin に 16 種</strong>がまとまる。使うには Stitch の MCP の設定と認証が要る。Apache-2.0。週間で約2,900★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -103,9 +103,9 @@
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>SNS と予測市場を横断して話題を集めるスキル</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>調査スキル last30days が特許や採用ページも読む</h3>
     <div class="article__body">
-      <p>一つの話題について Reddit・X・YouTube・Hacker News・Polymarket・GitHub・arXiv・Web などを並行して検索し、出典付きの brief にまとめる Agent Skill である。<code>/last30days</code> で呼ぶ。upvote や likes、予測市場の取引量といった<strong>実際の反応の大きさで結果を並べる</strong>のが特徴で、README は「編集者ではなく人々の反応で採点する検索エンジン」と表す。同じ話題は出典をまたいで一つにまとめる。Reddit・HN・Polymarket・GitHub は設定なしで動き、ほかは API キーや CLI が要る。追跡や解析はせず調査は手元で走ると述べる。MIT。週間で約5,100★。</p>
+      <p>一つの話題を Reddit・X・YouTube・Hacker News・Polymarket など横断して調べ、<strong>反応の大きさで並べた出典付きの brief</strong> にまとめる Agent Skill である。<code>/last30days</code> で呼ぶ。現在の v4 では、企業の話題で特許の出願や採用ページまで読み、未発表らしき兆しに印を付ける。良い comment の引用や Polymarket の予想オッズ、Yahoo Finance の株価も報告に添える。MIT。週間で約4,600★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -114,97 +114,28 @@
       </ul>
     </details>
   </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>個人投資家の手順を型にはめる約 70 の Claude スキル</h3>
-    <div class="article__body">
-      <p>株式の個人投資家・トレーダー向けに、相場の点検、リスク管理、売買計画、記録づけ、振り返りといった作業を Claude の skill に落とした toolkit である。売買の判断を AI に委ねるのではなく<strong>手順を構造化する</strong>ことに主眼を置き、相場環境の把握、スクリーナー、ポジションサイズ、journaling など約 70 のスキルを分野別に並べる。README は signal 配信でも利益の約束でもなく、内容は教育・研究目的で投資助言ではないと断る。公開 CSV だけで動く無料経路も用意する。<code>.skill</code> を Claude の web アプリに上げるか、フォルダを Claude Code にコピーして使う。MIT。週間で約1,400★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/tradermonty/claude-trading-skills">tradermonty/claude-trading-skills</a></li>
-      </ul>
-    </details>
-  </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">エージェントの作業を点検する</h2>
+  <h2 class="topic__title">エージェントに環境とブラウザを与える</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>エージェントの計画と成果物を注釈して返す作業台</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>個人用エージェント nod が Telegram や WhatsApp から動く</h3>
     <div class="article__body">
-      <p>AI コーディングエージェントの計画と成果物を、ブラウザ上で見て注釈するローカルのツールである。Claude Code・Codex・Gemini CLI・OpenCode など多くのエージェントに対応する。計画・仕様・Markdown・HTML に印を付けて feedback を送り返し、コードレビューは手元の変更にも GitHub・GitLab の pull request にも効く。新たに、エージェントが作業中に質問やファイル、章立てしたレビューを投げてくる <strong>Inbox</strong> を備えた。Claude Code 2.1.287 以降では、エージェントが手番を終えて後から判断が届く非同期の流れにも対応する。ライセンスは Apache-2.0 か MIT の選択制。今週もトレンド首位で、週間で約1,600★。</p>
+      <p>ワークフロー自動化の n8n を作るチームによる、手元の PC やサーバーで動くオープンソースの個人用エージェントである。Gmail・Calendar・Web をまたいで、未払い請求の催促、通話前の要約作り、試用の解約といった用事をこなす。<strong>操作の前に必ず承認を求める</strong>。使うモデルは利用者が選び、専用アプリのほか Telegram や WhatsApp からも指示を出せる。通話前の briefing の自動生成や、確認待ちの Slack 返信の下書きも備える。README は research preview だと断る。Apache-2.0。週間で約2,600★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator</a></li>
+        <li><a href="https://github.com/n8n-io/nod">n8n-io/nod</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Alibaba の規則と LLM を混ぜたコードレビュー CLI</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>Chrome DevTools を開く MCP が七つのスキルを備える</h3>
     <div class="article__body">
-      <p>Git の差分を読み、変更されたファイルを LLM に送って行単位のコメントを返すレビュー CLI である。Alibaba 製で、ファイル選びやルール照合といった決まった手順と、文脈を集めるエージェントの分析を組み合わせる。NPE、スレッド安全性、XSS、SQL injection などの多言語ルールを内蔵し、差分向けの <code>ocr review</code> とファイルを丸ごと見る <code>ocr scan</code> を持つ。200 件の PR の benchmark では、同じモデルの Claude Code より適合率と F1 が高く、<strong>トークンは約 9 分の 1</strong> だったとする。API キーが無くても手元のエージェントにレビューを代行させる委譲モードもある。Apache-2.0、Go 製。週間で約2,300★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">エージェントを前提に土台を作り直す</h2>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Meta がエージェント対応をうたう design system</h3>
-    <div class="article__body">
-      <p>150 以上の accessible な React コンポーネントからなる design system である。Meta が社内で約 8 年かけて育て、多くの内部アプリで使ってきたという。React 19 以降と StyleX の上に作られ、利用側はビルド済みの CSS と型付きコンポーネントを取り込むだけでよい。theme は CSS 変数の上書きで表し、swizzle でコンポーネントの原本を自分のコードに取り出せる。<code>init</code> コマンドは Astryx の案内を <code>AGENTS.md</code> や <code>CLAUDE.md</code> に書き出し、<strong>人も AI も同じ API とドキュメントで作る</strong>ことを掲げる。まだ beta。MIT。週間で約2,500★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/meta/astryx">meta/astryx</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>人と AI が同じ API で使う Office SDK の Univer</h3>
-    <div class="article__body">
-      <p>自前のアプリに表計算・文書・スライドの編集機能を組み込むための Office SDK である。この repo は編集・描画・数式計算と、アプリやエージェントが内容を読み書きする Facade API を含むオープンソースの中核を提供する。サーバー側の共同編集やファイルの入出力、AI 向けの道具は商用アドオンが担う。README は<strong>ブラウザに表計算エディタを作る quick start</strong> を示し、同じ API を Node.js で画面なしに動かせるとする。CLI や coding agent 向けの skill などエージェント連携も挙げる。中核は Apache-2.0。週間で約1,800★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/dream-num/univer">dream-num/univer</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>エージェントと画面をつなぐ protocol AG-UI</h3>
-    <div class="article__body">
-      <p>AI エージェントと利用者向けアプリをつなぐ、イベント方式の open な protocol である。出力の stream、ツール呼び出し、共有状態の更新、人の入力待ち、subagent の起動を、どの client でも描ける型付きイベントの流れに載せる。安定版の <strong>1.0</strong> は仕様を固め、0.x との双方向の後方互換を保つ。実行の節目やテキスト、ツール呼び出しなど八系統・31 種のイベントを定め、TypeScript・Python・.NET の公式 SDK を出す。LangChain・CrewAI・Google ADK・Mastra などに対応する。ツールの MCP、エージェント間の A2A を補う位置づけ。MIT。週間で約1,300★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/ag-ui-protocol/ag-ui">ag-ui-protocol/ag-ui</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Chrome DevTools をエージェントに開放する MCP</h3>
-    <div class="article__body">
-      <p>AI コーディングアシスタントに、起動中の Chrome を操作・観察させるツールである。MCP サーバーと <code>chrome-devtools</code> という CLI の形で配る。トレース記録による性能分析、ネットワーク・スクリーンショット・コンソールを使ったデバッグ、Puppeteer に基づくブラウザ自動化が主な用途で、accessibility 監査や memory leak 追跡などのスキルも同梱する。<code>npx chrome-devtools-mcp@latest</code> を MCP client に足して使う。README は<strong>ブラウザの内容が client に渡るので機微な情報を扱うなと注意する</strong>。公式対応は Google Chrome と Chrome for Testing のみ。Apache-2.0。週間で約1,200★。</p>
+      <p>起動中の Chrome を、コーディングエージェントに操作・観察させるツールである。MCP サーバーと CLI の形で配り、Puppeteer に基づく自動化、トレースによる性能分析、ネットワークやコンソールを使ったデバッグに使う。<strong>accessibility 監査や memory leak 追跡など七つのスキル</strong>を同梱し、使うツールを絞る <code>--slim</code> モードも持つ。公式対応は Google Chrome と Chrome for Testing。Apache-2.0。週間で約930★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -216,12 +147,72 @@
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">AI 以外で注目を集める</h2>
+  <h2 class="topic__title">成果を点検してから進める</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>開発停止した Maybe を継ぐ家計アプリ Sure</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>計画を注釈する作業台 plannotator に Inbox が付く</h3>
     <div class="article__body">
-      <p>個人の家計を管理する personal finance アプリである。元になった Maybe Finance が開発を止めたため、その<strong>コードを有志が引き継いだ fork</strong> だと README は述べ、Maybe Finance 社とは無関係で承認も受けていないと断る。Docker での self-host のほか、Render・PikaPods・Hostim での一括デプロイに対応し、Render には AI なし・簡易 AI・外部 AI の三種が並ぶ。ブラウザ、macOS・モバイルアプリ、API client、LLM エージェントから使える。Ruby on Rails 製で、PostgreSQL と Redis が要る。AGPLv3。週間で約1,400★。</p>
+      <p>AI コーディングエージェントの計画と成果物を、ブラウザ上で見て注釈するローカルのツールである。Claude Code・Codex・Gemini CLI など多くのエージェントに対応し、計画・仕様・Markdown に印を付けて feedback を返し、手元の変更や pull request のレビューもできる。新たに、エージェントからの質問やレビューが集まる <strong>Inbox</strong> と、差分を章立てして見せる guided review を備えた。ライセンスは Apache-2.0 か MIT の選択制。週間で約1,200★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline"><span class="article__badge">続報</span>Alibaba のレビュー CLI が Claude Code 超えを自称する</h3>
+    <div class="article__body">
+      <p>Git の差分を読み、変更されたファイルを LLM に送って行単位のコメントを返すレビュー CLI である。Alibaba 製で、決まった手順の pipeline とエージェントの分析を組み合わせ、NPE・スレッド安全性・XSS・SQL injection などのルールを内蔵する。差分向けの <code>ocr review</code> とファイルを丸ごと見る <code>ocr scan</code> を持つ。自社の benchmark（50 repo・200 PR・10 言語）では、同じモデルの Claude Code より<strong>適合率と F1 が高くトークンは約 9 分の 1</strong> だったとする。Apache-2.0。週間で約1,500★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">アプリの土台をエージェント前提で作る</h2>
+
+  <article class="article">
+    <h3 class="article__headline"><span class="article__badge">続報</span>Meta の design system Astryx が150超の部品を beta で配る</h3>
+    <div class="article__body">
+      <p>Meta が社内で育ててきたという、React 向けのオープンソース design system である。React 19 以降と StyleX の上に<strong>150 を超える accessible なコンポーネント</strong>を揃え、利用側はビルド済みの CSS と型付きコンポーネントを取り込む。theme は CSS 変数で上書きし、CLI や dark mode、template も備える。chart 系の package はまだ canary のみで、全体も beta。MIT。週間で約1,400★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/meta/astryx">meta/astryx</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline"><span class="article__badge">続報</span>Office SDK の Univer を人と AI が同じ API で使う</h3>
+    <div class="article__body">
+      <p>自前のアプリに表計算・文書・スライドの編集を組み込むための Office SDK である。この repo は編集・描画・数式計算と、アプリやエージェントが内容を読み書きする Facade API を含むオープンソースの中核を提供する。<strong>人と AI の双方が同じ API で扱える</strong>ことを掲げ、サーバー側の共同編集やファイルの入出力は商用モジュールが担う。中核は Apache-2.0。週間で約680★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/dream-num/univer">dream-num/univer</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">実用アプリ</h2>
+
+  <article class="article">
+    <h3 class="article__headline"><span class="article__badge">続報</span>家計アプリ Sure が Maybe を継ぐコミュニティ版として続く</h3>
+    <div class="article__body">
+      <p>個人の家計を管理する personal finance アプリである。元になった Maybe Finance が開発を止めたため、その<strong>コードを有志が引き継いだ fork</strong> だと README は述べ、Maybe 社とは無関係だと断る。ブラウザや macOS・モバイルアプリ、API client、LLM エージェントから使え、AI アシスタントも備える。Docker での self-host や各種 PaaS への一括デプロイに対応する。Ruby on Rails 製。AGPLv3。週間で約930★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -234,7 +225,7 @@
   <article class="article">
     <h3 class="article__headline"><span class="article__badge">続報</span>Hermès 文字盤を任意の Apple Watch で使うアプリ</h3>
     <div class="article__body">
-      <p>本来は Hermès モデルだけが使える文字盤を、ほかの Apple Watch でも使えるようにするアプリである。README は <strong>watchOS 27.0 から 27.3 beta 1 まで対応</strong>とし、watchOS 26 は対象外、未対応版には同じ作者の別プロジェクト Clocky を案内する。導入は iPhone と Apple Watch をペアにして行い、macOS では Sideloadly か Xcode、Windows では WatchBridge を使う。更新のたびに同じ Bundle Identifier と Apple ID を保てといった注意を添え、「自己責任で使え」と断る。MIT。週間で約325★。</p>
+      <p>本来は Hermès モデルだけが使える Apple Watch の文字盤を、ほかの Apple Watch でも使えるようにするアプリである。<strong>watchOS 27.0 から 27.3 beta 1 まで対応</strong>し、watchOS 26 は対象外とする。導入は iPhone と Apple Watch をペアにし、macOS では Sideloadly か Xcode、Windows では WatchBridge を使う。README は自己責任で使えと断る。MIT。週間で約250★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
