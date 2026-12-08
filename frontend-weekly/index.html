@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>フロントエンドニュース — 2026年12月1日 | Ecce Fomo</title>
+<title>フロントエンドニュース — 2026年12月8日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="フロントエンドニュース — 2026年12月1日">
+<meta property="og:title" content="フロントエンドニュース — 2026年12月8日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">フロントエンドニュース</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月1日（火）</span>
+        <span>2026年12月8日（火）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,28 +33,15 @@
   <h2 class="topic__title">セキュリティ</h2>
 
   <article class="article">
-    <h3 class="article__headline">React・Next.js の既知の穴を自動で突く攻撃が広がる</h3>
+    <h3 class="article__headline">Next.js が12月15日にセキュリティ修正を予定、高深刻度8件を予告</h3>
     <div class="article__body">
-      <p>React Server Components の RCE（CVE-2025-55182、通称 React2Shell、19.0.0〜19.2.0）と Next.js の middleware 認可バイパス（CVE-2025-29927）を自動で突く攻撃フレームワーク <strong>React2STEAL</strong> が明らかになった。GitHub Actions 上で脆弱なサーバを探し、<code>.env</code> やクラウド認証情報、API キーを抜き取る。盗んだ結果は公開リポジトリにコミットされ、誰でも読める状態だったという。</p>
-      <p>調査した OpenSourceMalware は 11 月 17 日時点で稼働中とし、少なくとも <strong>1,281 のホスト</strong>が被害に遭ったと数えた。対策は、該当ヘッダの遮断、React・Next.js の更新、サーバが触れる全シークレットのローテーション。<code>NEXT_PUBLIC_</code> キーは元々ブラウザに見えるので無条件で入れ替える。</p>
+      <p>Vercel は 12 月 1 日、Next.js のセキュリティ修正を <strong>12 月 15 日（火）</strong>に公開すると予告した。対象は Next.js 本体の高深刻度 8 件・中 1 件・低 1 件に、Vercel の Next.js 連携の中 1 件を加えた計 11 件。影響範囲と対象バージョン、更新手順は修正の公開と同時に出すとしている。</p>
+      <p>パッチは <strong>16.5.x 系にのみ</strong>載る。古い系列を使うチームは先に 16.5 へ上げる必要があるため、通常 1 週間の事前通知を今回は 2 週間に延ばした。公開後は速やかに更新するよう促している。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://opensourcemalware.com/blog/react2steal-github-actions">React2STEAL — opensourcemalware.com</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">React Router に脆弱性 7 件、7.18.6 と 8.5.2 で修正</h3>
-    <div class="article__body">
-      <p>React Router に <strong>7 件</strong>の advisory（high 4・moderate 3）が公開された。利用者は 7.18.6 または 8.5.2 へ上げる。既知の穴を放置したサーバが狙われる流れは、上の攻撃campaignと同じ構図で続いている。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/remix-run/react-router/security">React Router Security Advisories — github.com</a></li>
+        <li><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026">Upcoming Next.js December Security Release — nextjs.org（2026-12-01）</a></li>
       </ul>
     </details>
   </article>
@@ -64,186 +51,72 @@
   <h2 class="topic__title">フレームワーク・ランタイム</h2>
 
   <article class="article">
-    <h3 class="article__headline">Next.js が Go 製の前段サーバ Switchyard を実験導入</h3>
+    <h3 class="article__headline">Next.js 16.5 で Turbopack のコールドビルドが約4倍速に</h3>
     <div class="article__body">
-      <p><code>next start</code> の前に置く実験的な Go サーバ <strong>Switchyard</strong> が canary に入った（11 月 19 日マージ）。<code>__NEXT_EXPERIMENTAL_SWITCHYARD=1</code> で有効になり、公開ポートを受けて Node サーバへ転送する。今はルーティングの判断はせず、転送だけを担う。</p>
-      <p>狙いは Vercel の proxy に近い形へ段階的に寄せることで、ルーティングなどの処理を Node から Go 側へ少しずつ移していく。各段階は opt-in で、Node は当面アプリケーションサーバとして残る。転送のオーバーヘッドは軽い経路で 1 リクエスト約 50 マイクロ秒だという。</p>
+      <p>12 月 2 日公開の <strong>Next.js 16.5</strong> は、Turbopack のビルド性能を大きく改善した。Vercel 社内のダッシュボードを 30 コア機でビルドした計測で、コールド時のコンパイルは 16.4.6 比で約 <strong>4.2 倍</strong>速くなり、ピークメモリは 38% 減った。多数のサーバを新規チェックアウトから並行で動かすエージェント用途を想定している。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>項目（コールド時）</th><th>16.4.6</th><th>16.5.0</th></tr></thead>
+          <tbody>
+            <tr><td>コンパイル</td><td>183 秒</td><td>44 秒</td></tr>
+            <tr><td>本番ビルド全体</td><td>325 秒</td><td>159 秒</td></tr>
+            <tr><td>ピークメモリ</td><td>24.1 GB</td><td>15.0 GB</td></tr>
+            <tr><td>ディスクキャッシュ</td><td>2.96 GB</td><td>2.56 GB</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>ほかに、<code>'use cache: remote'</code> のキャッシュをデプロイをまたいで再利用する仕組み、<code>next build --analyze</code> でビルド中にバンドルレポートを出す機能、Turbopack の不要キャッシュ自動削除の既定化が入った。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/vercel/next.js/pull/101695">feat: Switchyard — github.com/vercel/next.js</a></li>
+        <li><a href="https://nextjs.org/blog/next-16-5">Next.js 16.5 — nextjs.org（2026-12-02）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">Firefox 161 が CSS random() に対応、Chrome は未対応のまま</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>Next.js が route.go で Go のルートハンドラを実験導入</h3>
     <div class="article__body">
-      <p><strong>Firefox 161</strong>（11 月 24 日）が CSS の <code>random()</code> 関数と CSS Typed Object Model に対応した。<code>random()</code> は指定範囲の乱数を返し、<code>&lt;random-key&gt;</code> で複数の呼び出しに同じ乱数基底を共有できる。Safari は既に対応済みだが <strong>Chrome は未対応</strong>なので、本番では <code>@supports</code> で退避を用意する。</p>
-      <p>ほかに SVG の <code>referrerpolicy</code>、<code>env()</code> 内での関数のネスト、辞書を使って転送量を減らす Compression Dictionary Transport にも対応した。</p>
+      <p>Next.js 16.5 は、ネイティブ言語のルートハンドラを実験的に導入した。第一弾は Go で、App Router 内に <code>route.go</code> を TypeScript のルートと並べて置くと、Turbopack がそれをネイティブの実行ファイルにコンパイルし、そのパスで配信する。アプリの残りは TypeScript のままでよい。</p>
+      <p>使うには Go 1.24 以上を入れ、<code>experimental.goRoutes</code> を有効にする。開発中はハンドラを編集すると自動で再コンパイルされる。公開ポートを Go の前段サーバで受ける実験と合わせ、Next.js を段階的に Go へ寄せる動きが続いている。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://nextjs.org/blog/next-16-5">Next.js 16.5（Go Route Handlers）— nextjs.org（2026-12-02）</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">ライブラリ・エコシステム</h2>
+
+  <article class="article">
+    <h3 class="article__headline">Solid 2.0 の安定版対応が広がり、Astro が統合を更新</h3>
+    <div class="article__body">
+      <p>非同期をリアクティブの中核に組み込んだ <strong>Solid 2.0</strong> が安定版に達したのを受け、エコシステム側の対応が進んでいる。12 月 1 日には Astro の <code>@astrojs/solid-js</code> が <strong>8.0.0</strong> になり、<code>solid-js</code> 2.x を必須にした。アイランドは Solid 2.0 の非同期ストリーミングで描画され、エラーバウンダリが同期・非同期の両方を捕まえる。</p>
+      <p>実験的なサーバーコンポーネントとサーバー関数も加わった。Solid 1.x のプロジェクトは <code>@astrojs/solid-js</code> 7 に留める必要がある。</p>
     </div>
     <details class="article__sources">
       <summary>出典（2）</summary>
       <ul>
-        <li><a href="https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/161">Firefox 161 for developers — MDN（2026-11-24）</a></li>
-        <li><a href="https://web-platform-dx.github.io/web-features-explorer/features/random-function">random() function — web-features explorer</a></li>
+        <li><a href="https://alternativeto.net/news/2026/11/solid-2-0-reaches-stable-after-five-years-rebuilding-async-into-its-reactive-core/">Solid 2.0 reaches stable — alternativeto.net</a></li>
+        <li><a href="https://releasebot.io/updates/withastro">Astro updates（@astrojs/solid-js 8.0.0, 2026-12-01）— releasebot.io</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">Node.js がポインタ圧縮に向けヒープ上限の警告を検討</h3>
+    <h3 class="article__headline">Svelte 5.60.2 と SvelteKit 3.5.0 が公開</h3>
     <div class="article__body">
-      <p>Node.js で、将来ポインタ圧縮を既定で有効にする前段として、ヒープが大きいときに警告を出す提案が出た。ポインタ圧縮を入れると 1 スレッドあたりのヒープが <strong>4GB</strong> に制限される代わりに、メモリ使用を抑えられる。大きなヒープに依存する処理は影響を受けうるため、先に警告で気づけるようにする。</p>
+      <p>Svelte 周辺でも定期更新が続いた。12 月 4 日に <strong>Svelte 5.60.2</strong> が、合わせて <strong>SvelteKit 3.5.0</strong> が公開された。いずれも土台を整える小さな更新が中心である。Vite DevTools と連携する vite-devtools-svelte は Svelte 本体の organization に移され、1.0 に向けた整備が進んでいる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/nodejs/node/pull/67468">node: heap size warnings — github.com/nodejs/node</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">ビルド・ツールチェーン</h2>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Webpack 5.113 が HTML 内 CSS Modules と SVG 最適化に対応</h3>
-    <div class="article__body">
-      <p><strong>Webpack 5.113</strong>（11 月 19 日）は、HTML エントリの <code>&lt;style module&gt;</code> でクラス名をスコープ化し、対応する <code>class</code> 属性を書き換える。JS 側のセレクタは書き換えないので、JS フックには <code>data-*</code> など別の属性を使う。</p>
-      <p>出力される <code>.svg</code>・<code>.xml</code> を縮める最適化（<code>optimization.minimizeOptions.xml</code>）、内容に応じて loader を走らせる <code>sourceTest</code>、型を剥がす別処理なしの <strong>TypeScript パース</strong>も入った。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://webpack.js.org/blog/2026-11-19-webpack-5-113/">webpack 5.113 — webpack.js.org（2026-11-19）</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">Parcel 3.0 alpha 3 が静的サイト生成を内蔵</h3>
-    <div class="article__body">
-      <p><strong>Parcel 3.0 alpha 3</strong> が出た。ドキュメントやブログのような静的サイトを、別の生成ツールを足さずにそのままビルドできるようになった。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://v3.parceljs.org/blog/v3-alpha3/">Parcel v3 alpha 3 — v3.parceljs.org</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">Nudeps が npm パッケージをバンドラなしでブラウザから読む</h3>
-    <div class="article__body">
-      <p><strong>Nudeps</strong> は import maps を使って npm のパッケージをブラウザから直接読み込む手法で、バンドラを介さない。小さな構成やプロトタイプ向けの選択肢として示された。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://lea.verou.me/blog/2026/nudeps/">Nudeps — lea.verou.me</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">ライブラリ</h2>
-
-  <article class="article">
-    <h3 class="article__headline">TanStack Query v6 は ESM 専用・React 19 必須の整理版に</h3>
-    <div class="article__body">
-      <p><strong>TanStack Query v6</strong> のロードマップが公開された（11 月 22 日）。API の書き直しではなく土台の整理が主で、<strong>ESM 専用</strong>になり React 19 以上を要求する。<code>useSuspenseQuery</code> は <code>use()</code> を使い、既定スケジューラは <code>setTimeout(0)</code> からマイクロタスクへ変わる。</p>
-      <p><code>isInitialLoading</code> などの非推奨 API を削除し、対象ブラウザも引き上げる。<code>enabled</code> を <code>skipToken</code> に置き換える案は議論中で、まだ決まっていない。公開時期は未定とされる。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/TanStack/query/discussions/12669">TanStack Query v6 Roadmap — github.com/TanStack/query</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">Redux Toolkit や MUI など UI 周りも小刻みに更新</h3>
-    <div class="article__body">
-      <p>React 周りのライブラリで、土台を整える小さな更新が続いた。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ライブラリ</th><th>更新内容</th></tr></thead>
-          <tbody>
-            <tr><td>Redux Toolkit 2.15</td><td>ストアごとの RTK Query ランタイム、関数で指定する <code>pollingInterval</code></td></tr>
-            <tr><td>Material UI 9.6</td><td>密度テーマの実験的な拡張、focus-visible のカスタマイズ</td></tr>
-            <tr><td>Styled Components 6.7</td><td><code>configureServerStyles()</code> 追加、並行リクエストでのスタイル欠落を修正</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <details class="article__sources">
-      <summary>出典（3）</summary>
-      <ul>
-        <li><a href="https://github.com/reduxjs/redux-toolkit/releases/tag/v2.15.0">Redux Toolkit v2.15.0 — github.com</a></li>
-        <li><a href="https://github.com/mui/material-ui/releases/tag/v9.6.0">Material UI v9.6.0 — github.com</a></li>
-        <li><a href="https://github.com/styled-components/styled-components/releases/tag/styled-components%406.7.0">styled-components 6.7.0 — github.com</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">React Native・モバイル</h2>
-
-  <article class="article">
-    <h3 class="article__headline">Reanimated 4.8 で Shared Element Transitions が安定版に</h3>
-    <div class="article__body">
-      <p><strong>Reanimated 4.8</strong>（11 月 19 日）で Shared Element Transitions が安定版になり、既定で有効になった。新しい <code>SharedTransitionBoundary</code> が遷移をスタックの push/pop から切り離し、<code>isActive</code> を切り替えるとビューが境界の間を移動する。タブ間や画面内の独自フローでも使える。</p>
-      <p>遷移はスナップショットではなく実体のビューを動かすので、共有している状態は遷移中も更新され続ける。New Architecture 上で C++ 層を共有し、プラットフォーム依存のコードを減らした。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://swmansion.com/blog/shared-element-transitions-in-reanimated-4-8-0/">Shared Element Transitions in Reanimated 4.8 — swmansion.com（2026-11-19）</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">React Native をコアとプラットフォーム別パッケージに分ける案</h3>
-    <div class="article__body">
-      <p>React Native のコアをプラットフォーム非依存にし、iOS・Android をそれぞれ別パッケージに分ける RFC が出た。tvOS や Windows などの out-of-tree プラットフォームの保守を楽にする狙い。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/react-native-community/discussions-and-proposals/pull/1037">RFC: platform-agnostic core — github.com/react-native-community</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">RN 周辺ライブラリも描画と画面周りで更新</h3>
-    <div class="article__body">
-      <p>ナビゲーションや描画まわりのライブラリも更新が続いた。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ライブラリ</th><th>更新内容</th></tr></thead>
-          <tbody>
-            <tr><td>Bottom Sheet 1.1</td><td>広い画面向けに <code>maxWidth</code> と <code>placement</code> を追加</td></tr>
-            <tr><td>Screens 5.0 beta 2</td><td><code>Stack.Host</code> の分割カラムナビ、新しい PageSheet 設定</td></tr>
-            <tr><td>Skia 3.13</td><td>ビルド時にプリビルドのバイナリを取得し、npm パッケージが軽量に</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <details class="article__sources">
-      <summary>出典（3）</summary>
-      <ul>
-        <li><a href="https://swmansion.com/changelog/react-native-bottom-sheet-1-1-0/">Bottom Sheet 1.1.0 — swmansion.com</a></li>
-        <li><a href="https://github.com/software-mansion/react-native-screens/releases/tag/5.0.0-beta.2">react-native-screens 5.0.0-beta.2 — github.com</a></li>
-        <li><a href="https://github.com/wcandillon/react-native-skia/releases">react-native-skia releases — github.com</a></li>
+        <li><a href="https://releasebot.io/updates/sveltejs/svelte">Svelte updates — releasebot.io</a></li>
       </ul>
     </details>
   </article>
