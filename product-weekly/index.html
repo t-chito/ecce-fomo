@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>プロダクトウォッチ — 2026年12月3日 | Ecce Fomo</title>
+<title>プロダクトウォッチ — 2026年12月10日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="プロダクトウォッチ — 2026年12月3日">
+<meta property="og:title" content="プロダクトウォッチ — 2026年12月10日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">プロダクトウォッチ</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月3日（木）</span>
+        <span>2026年12月10日（木）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,94 +33,57 @@
   <h2 class="topic__title">Claude Code</h2>
 
   <article class="article">
-    <h3 class="article__headline">/code-review が REVIEW.md に従うようになった</h3>
+    <h3 class="article__headline">サンドボックス実行が保存済みの認証情報を既定で読まなくなった</h3>
     <div class="article__body">
-      <p>2.1.333 で、<code>/code-review</code> がリポジトリの<strong>既定ブランチ root の REVIEW.md</strong> に従うようになった。レビューの観点やルールをこのファイルに書いておけば、ローカルのレビューがそれに沿って動く。</p>
-      <p>続く 2.1.334 では<strong>フォルダ単位の REVIEW.md</strong> も効くようになった。ディレクトリごとに別の基準を置き、対象の場所に応じて使い分けられる。</p>
+      <p>2.1.341 で、サンドボックス内で動かすコマンドが<strong>保存済みの SSH 鍵やクラウドのログイン情報を既定で読まなくなった</strong>。隔離された実行環境から認証情報が外に漏れるのを防ぐための変更だ。</p>
+      <p>従来どおり読ませたい場合は <code>sandbox.filesystem.allowRead</code> で個別に許可するか、<code>sandbox.credentials.preset</code> を設定する。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.333：既定ブランチ root の REVIEW.md に /code-review が従う／2.1.334：フォルダ単位の REVIEW.md をサポート）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.341：サンドボックス実行が保存済みの SSH・クラウドログインを既定で読まないよう変更）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">ワークフローの1エージェントだけを途中で止められるようになった</h3>
+    <h3 class="article__headline">auto モードの審査範囲が広がり、判断できないときは拒否せず確認するようになった</h3>
     <div class="article__body">
-      <p>2.1.333 で、実行中のワークフローの中から<strong>特定の1エージェントだけ</strong>を停止できるようになった。複数のサブエージェントを並行で走らせているとき、全体を中断せずに脱線したものだけを畳める。</p>
+      <p>auto モードは、ツール呼び出しを自動チェックが審査する実行モードだ。2.1.336 で<strong>審査対象の Bash・PowerShell コマンドが増えた</strong>。さらに 2.1.337 と 2.1.339 では、安全性チェックを実行できないときに作業を拒否するのではなく、<strong>ユーザーに確認を求める</strong>よう改まった。チェック不能で手が止まる場面が減る。</p>
+      <p>ただし <code>claude -p</code> や SDK 実行では、チェックできない操作はエラーで止まる。<code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1</code> で従来の挙動に戻せる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.333：実行中のワークフローの1エージェントを停止できる）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.336：auto モードが審査する Bash・PowerShell コマンドを拡大／2.1.337・2.1.339：安全性チェック不能時に拒否でなく確認する／claude -p・SDK ではエラーで停止）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">1M モデルの auto-compact が 400K 付近に早まった</h3>
+    <h3 class="article__headline">git アドレスからプラグインを入れられ、スキルをバックグラウンドで動かせるようになった</h3>
     <div class="article__body">
-      <p>2.1.334 で、1M トークン級のモデルの多くで <code>auto-compact</code> の自動しきい値が <strong>400K 付近</strong>に変わった。<code>-p</code> や SDK 実行でも同様で、会話が限界まで膨らむ前に畳まれる。段階的な展開で、まずサードパーティのプロバイダや telemetry を切った環境で有効になる。</p>
-      <p>あわせて <code>/config</code> に <strong>Auto-compact window</strong> の行が加わり、<code>/autocompact</code> が設定するサイズをその場で確認・変更できる。</p>
+      <p>2.1.337 で、ターミナルから <code>/plugin install &lt;git アドレス&gt;</code> が使えるようになった。<strong>マーケットプレースを介さず、git リポジトリから直接プラグインを導入</strong>できる。</p>
+      <p>あわせて Desktop・クラウド・Remote Control のセッションで、<strong>スキルをバックグラウンド実行</strong>する「Run in background」が加わった。時間のかかるスキルを走らせたまま、別の作業を続けられる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.334：1M モデルの auto-compact 自動設定を 400K 付近に変更・/config に Auto-compact window 行を追加）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.337：/plugin install &lt;git アドレス&gt; をターミナルに追加・スキルの「Run in background」を Desktop／クラウド／Remote Control に追加）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">ターミナルから claude.ai コネクタを足せるようになった</h3>
+    <h3 class="article__headline">大きなファイル編集でのメモリ肥大や最大10分のハングを修正した</h3>
     <div class="article__body">
-      <p>2.1.335 で <code>claude mcp add --web</code> が加わり、リモート MCP サーバーを <strong>claude.ai のコネクタ</strong>としてターミナルから登録できるようになった（有料プラン）。</p>
-      <p>あわせて <code>/model</code>・<code>/effort</code>・<code>/mcp</code>・<code>/advisor</code>・<code>/tui</code>・<code>/color</code> の引数が <strong>Tab 補完</strong>に対応した。コマンド名だけでなく、その先の候補も打たずに選べる。</p>
+      <p>2.1.341 は信頼性に関わる修正を多く含む。<strong>大きなファイルを編集するとメモリが 1GB 以上増えていく</strong>問題や、画像を多く含む会話で compaction が失敗する問題を直した。</p>
+      <p>また、npm や git が応答しないときに <code>claude doctor</code>・<code>claude update</code>・<code>/status</code>・プラグイン導入が<strong>最大 10 分ハング</strong>していたのも解消した。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.335：claude mcp add --web でリモート MCP を claude.ai コネクタとして追加・スラッシュコマンド引数の Tab 補完）</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">Cursor が Grok Build になった</h2>
-
-  <article class="article">
-    <h3 class="article__headline">Cursor が Grok Build に改名しエージェント画面を作り直した</h3>
-    <div class="article__body">
-      <p>コードエディタ <strong>Cursor が Grok Build に改名</strong>された（11月30日告知）。開発元は、Cursor を買収した SpaceX 傘下で Grok を手がける部門。目玉は、複数のエージェントを扱う <strong>Agents Window</strong> をゼロから作り直したことだ。VS Code の内部に依存しなくなり、読み込みが速くメモリ消費も減ったという。数十〜数百のエージェントを同時に走らせる前提で設計され、公式は3倍速い（X の告知では3〜10倍）とする。現在はオープンベータ。</p>
-      <p>他ツールからの移行用に <code>/import-claude</code> と <code>/resume-codex</code> が用意され、Claude Code や Codex の設定・セッションを引き継げる。Slack・GitHub・Linear・Jira でのメンションは、12月7日から <code>@Cursor</code> を <code>@Build</code> に切り替える必要がある。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（2）</summary>
-      <ul>
-        <li><a href="https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window">The Next Web: SpaceX renames Cursor as Grok Build with a 3x faster agent window（11月30日告知・Agents Window を作り直し・VS Code 内部から脱却・/import-claude と /resume-codex・12月7日から @Build）</a></li>
-        <li><a href="https://winbuzzer.com/2026/12/01/cursor-becomes-grok-build-with-a-rebuilt-ai-coding-workspace-xcxwbn/">WinBuzzer: Cursor Becomes Grok Build With a Rebuilt AI Coding Workspace（エージェントワークスペースの刷新・オープンベータ）</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">Google Antigravity</h2>
-
-  <article class="article">
-    <h3 class="article__headline">Antigravity が他ツールからの利用を規約で認めた</h3>
-    <div class="article__body">
-      <p>Google が Antigravity の利用規約を改め、<strong>サードパーティのツールから使う経路</strong>を明文で認めた。Agent Client Protocol 上のインターフェースから無改変のまま動かす、別のハーネスのサブエージェントとして呼ぶ、CLI をヘッドレスで回す、といった使い方が許可される。一方、OAuth トークンなど認証情報を公式ランタイムの外で使う、ランタイムを改造する、生のモデルプロキシとして外部のループに流す、といった行為は禁止のまま。</p>
-      <p>規約では違反時の措置を <strong>Antigravity の利用停止だけに狭め</strong>、Google アカウント全体には及ばないと明記した。アカウントが丸ごと無効化されたという開発者の報告が引き金になった。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（2）</summary>
-      <ul>
-        <li><a href="https://www.infoworld.com/article/4255695/google-limits-antigravity-bans-to-the-coding-tool-spells-out-banned-agent-setups.html">InfoWorld: Google limits Antigravity bans to the coding tool, spells out banned agent setups（措置を Antigravity 利用停止のみに限定・許可/禁止される構成を明示）</a></li>
-        <li><a href="https://thenewstack.io/google-antigravity-orchestration-terms/">The New Stack: Google tried to wall off its coding agent, Antigravity. Developers had other plans.（ACP 経由・サブエージェント・ヘッドレス CLI を許可）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.341：大きなファイル編集時のメモリ肥大・多数の画像での compaction 失敗・npm/git 無応答時の最大10分ハングを修正）</a></li>
       </ul>
     </details>
   </article>
@@ -130,15 +93,52 @@
   <h2 class="topic__title">Codex CLI</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>0.173 でフック失敗時にツール実行を止められるようになった</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>ターミナルから Codex Cloud を直接動かせるようになった</h3>
     <div class="article__body">
-      <p>OpenAI の Codex CLI が <strong>0.173.0</strong> を出した（12月2日）。同期フックを「失敗したらブロック」に設定できるようになり、<code>PreToolUse</code> のチェックが通らなければ<strong>ツールの実行自体を止められる</strong>。危険な操作を手前で弾く用途に使える。</p>
-      <p>MCP 接続は既定で共有されるようになり、<code>initialize</code> を最初に要求する古いローカルサーバーも使える。ステータスラインの項目は左・中央・右寄せや幅いっぱいの配置を選べる。</p>
+      <p>OpenAI の Codex CLI が <strong>0.174.0</strong>（12月4日）と <strong>0.175.0</strong>（12月9日）を出した。目玉は、手元のターミナルから<strong>クラウド実行を直に扱えるようになった</strong>ことだ。</p>
+      <p>0.174.0 では <code>codex --cloud</code> でクラウドのチャットを開始でき、<code>Agent Command Center</code> がローカルとクラウドのタスクを一覧で並べる。0.175.0 では <code>codex exec --cloud</code> が加わり、スクリプトからクラウドのタスクを回して結果を JSON で受け取れる。一方、旧来の <code>codex cloud</code> と <code>codex apply</code> は削除された。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.173.0・2026/12/02：同期フックをブロック指定可能・MCP 接続を既定で共有・ステータスラインの配置を指定可能）</a></li>
+        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.174.0・2026/12/04：codex --cloud でクラウドチャット開始・Agent Command Center でローカルとクラウドのタスクを一覧／0.175.0・2026/12/09：codex exec --cloud をスクリプトから実行し JSON で受信・旧 codex cloud／codex apply を削除）</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">Devin</h2>
+
+  <article class="article">
+    <h3 class="article__headline">Devin が AWS Transform に組み込まれ、レガシー移行を担うようになった</h3>
+    <div class="article__body">
+      <p>Cognition が、AI ソフトウェアエンジニア <strong>Devin を AWS Transform に組み込んだ</strong>（12月2日発表）。AWS Transform は企業の古いアプリを新しい基盤へ移すためのサービスで、Devin が移行後のコードを<strong>本番まで仕上げる役割</strong>を受け持つ。</p>
+      <p>連携は Bedrock AgentCore 上のオーケストレーターを通して動き、Devin は変更をプルリクエストとして出す。各 PR はテスト結果や根拠を添えた AWS Transform のレビュー課題として提示される。導入は AWS Marketplace 経由で、支出を対象の AWS コミットメントに充当できる。公開された事例は現状 Mercedes-Benz のみ（同社報告）。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（2）</summary>
+      <ul>
+        <li><a href="https://press.aboutamazon.com/aws/2026/12/cognition-launches-devin-in-aws-transform-to-help-enterprises-modernize-more-software-at-scale">Amazon Press Center: Cognition Launches Devin in AWS Transform（12月2日発表・移行後のコードを本番まで仕上げる・AWS Marketplace 経由で購入可能）</a></li>
+        <li><a href="https://startupfortune.com/cognition-puts-devin-inside-aws-transform-to-rewrite-legacy-code-for-big-companies/">Startup Fortune: Cognition puts Devin inside AWS Transform（Bedrock AgentCore 上のオーケストレーター・PR を AWS Transform のレビュー課題として提示・事例は Mercedes-Benz のみ）</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">コードレビュー拡張の脆弱性</h2>
+
+  <article class="article">
+    <h3 class="article__headline">Bito の VS Code／Cursor 拡張に、任意コマンドを実行される脆弱性が見つかった</h3>
+    <div class="article__body">
+      <p>Akamai が12月3日、AI コードレビュー拡張 <strong>Bito</strong>（VS Code・Cursor 向け、約95万インストール）に深刻な脆弱性を公開した。拡張のバージョン 1.6.8 と 1.7.0 が<strong>認証のないローカル HTTP サーバーを立てており</strong>、しかも <code>Access-Control-Allow-Origin</code> が <code>*</code> になっている。</p>
+      <p>このため、開いている Web ページやスクリプトがそのサーバーに到達し、<strong>開発者の権限でファイルの読み書きやコマンド実行ができてしまう</strong>。Akamai は修正版が出るまで拡張の無効化・アンインストールを勧めている。12月4日に 1.7.1 が出たとの情報はあるが、これが修正版だという確認は取れていない。使っている場合は一度止めて確認した方がよい。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution">Akamai: Bito Flaw Exposes 950K Installs to Command Execution（12月3日公開・バージョン 1.6.8／1.7.0・認証なしの localhost HTTP サーバー・ACAO が * ・任意ファイル操作とコマンド実行が可能）</a></li>
       </ul>
     </details>
   </article>
