@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GitHub トレンド — 2026年12月4日 | Ecce Fomo</title>
+<title>GitHub トレンド — 2026年12月11日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="GitHub トレンド — 2026年12月4日">
+<meta property="og:title" content="GitHub トレンド — 2026年12月11日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,214 +23,210 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">GitHub トレンド</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月4日（金）</span>
+        <span>2026年12月11日（金）</span>
         <span>過去1週間</span>
       </div>
     </header>
 
     <main class="content">
       <section class="topic">
-  <h2 class="topic__title">初登場</h2>
+  <h2 class="topic__title">ローカルで大きなモデルを動かす</h2>
 
   <article class="article">
-    <h3 class="article__headline">自律型ペネトレーションテスト基盤 ARTEX の国際版が出る</h3>
+    <h3 class="article__headline">Strata が大きなモデルをワンクリックで入れて動かす</h3>
     <div class="article__body">
-      <p>LLM の多エージェントで侵入テストを自動化する基盤である。エージェントが<strong>目標を分解して実際のツールを走らせ</strong>、見つけた資産や脆弱性をグラフに記録する。Go のバックエンドに Next.js の画面を埋め込み、データは PostgreSQL に置く。中国の upstream ARTEX を引き継いだ fork で、英語を既定に韓国語・中国語・スペイン語・日本語の UI と出力を選べる。</p>
-      <p>README は認可された防御目的での利用に限ると断り、Sigma・Suricata のルールや MITRE ATT&amp;CK のレイヤー、indicator の一覧、host の初動調査スクリプトといった<strong>検知側の資料も同梱する</strong>。upstream が韓国の金融機関の情報流出に関与したとの報道も、確定ではなく報道として付記する。AGPL-3.0。週間で約650★。</p>
+      <p>Strata は、消費者向けの PC や Mac で大きな AI モデルを動かすためのオープンソースのツールである。Windows・Linux・macOS 向けの<strong>ワンクリックのインストーラ</strong>と、デスクトップアプリ・端末アプリを備える。README は Nvidia GeForce、AMD Radeon、Intel Arc、Apple Silicon に対応すると述べる。OpenAI・Anthropic 互換の API を持ち、Claude Code や Codex CLI からも使える。アカウント登録は要らない。個人の Niko1221 名義の repo で、週間で約9,400★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/jiwoochris/artex-global">jiwoochris/artex-global</a></li>
+        <li><a href="https://github.com/Niko1221/Strata">Niko1221/Strata</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">magnitude が GPU・RAM・SSD にモデルを分けて載せる</h3>
+    <div class="article__body">
+      <p>magnitude は、GPU の VRAM・システム RAM・SSD にモデルを<strong>層をまたいで分割して載せ</strong>、ふつうの Mac や PC で大きなモデルを動かすオープンソースの推論エンジンである。よく使う expert を速い層に残し、次に要る expert を GPU が求める前に先読みすると README は述べる。利用者のチップに合わせて kernel を調整し、speculative decoding の drafter と組み合わせるともいう。Apple Silicon、NVIDIA、AMD、Intel、CPU のみに対応する。Apache-2.0。週間で約6,300★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/magnitudedev/magnitude">magnitudedev/magnitude</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">basalt が NVIDIA Blackwell 向けの推論エンジンを出す</h3>
+    <div class="article__body">
+      <p>basalt は、NVIDIA Blackwell の GPU で大規模言語モデルを動かすローカルの推論エンジンである。Linux と Windows の x64 に加え、Arm64 の DGX Spark・RTX Spark にも対応する。VRAM に収まらない部分、たとえば mixture-of-experts の expert を<strong>システム RAM に残せ</strong>、複数 GPU も使える。サーバは OpenAI・Anthropic 互換の API を出し、README が挙げるモデルの一部は画像・文書・動画を読めるとする。MIT。週間で約2,900★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/jesdga95/basalt">jesdga95/basalt</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">oMLX が Mac 向け推論サーバをメニューバーから動かす</h3>
+    <div class="article__body">
+      <p>oMLX は、Apple Silicon の Mac 向けの LLM 推論サーバで、macOS のメニューバーから操作する。continuous batching と、熱いデータを RAM に・冷たいブロックを SSD に逃がす<strong>二層の KV キャッシュ</strong>を使い、再起動後も過去の文脈を再利用できる。OpenAI・Anthropic 互換の API を持ち、テキスト LLM、vision-language モデル、embedding、reranker を同時に提供する。監視やモデル管理の管理画面も備える。Apache-2.0。週間で約1,200★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/jundot/omlx">jundot/omlx</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">unsloth がモデルの実行と学習をローカル UI でこなす</h3>
+    <div class="article__body">
+      <p>unsloth は、言語モデルと拡散モデルをローカルで動かし、かつ<strong>学習までこなす</strong>ツールである。デスクトップアプリ、Web UI の Studio、コードから使うライブラリの三つの形で配る。GGUF や MLX など多くの形式に対応し、Windows・Linux・WSL・macOS の各 GPU や CPU で動く。学習は LoRA・QLoRA・全パラメータの fine-tuning に加え、GRPO や DPO といった強化学習も扱う。学習が約2倍速く VRAM が約7割少ないと README は自称する。中核は Apache-2.0、Studio UI は AGPL-3.0。週間で約2,500★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/unslothai/unsloth">unslothai/unsloth</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">スキルとして能力を配る</h2>
+  <h2 class="topic__title">コーディングエージェントを束ねる・自律で走らせる</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Obsidian 公式スキルが Markdown や Canvas を7種で扱う</h3>
+    <h3 class="article__headline">orca が自分の契約で複数のコーディングエージェントを束ねる</h3>
     <div class="article__body">
-      <p>ノートアプリ Obsidian の公式が出した Agent Skills の集まりである。Agent Skills 仕様に沿うので Claude Code・Cursor・Copilot など多くのエージェントで動く。Obsidian 風 Markdown、<code>.base</code>、JSON Canvas の読み書きのほか、CLI やヘッドレスでの操作、Web ページから無駄を削った Markdown の抽出、template 生成を含む<strong>七つのスキル</strong>を収める。MIT。週間で約2,200★。</p>
+      <p>orca は、Claude Code や Codex などのコーディングエージェントを、利用者<strong>自身の契約のまま複数まとめて動かす</strong>オープンソースのツールである。Slack・Linear・GitHub から仕事を頼むと、テスト済みの pull request が返り、orca 上でレビューできる。並行して動く隔離された worktree、仕事を分けて配る coordinator、生の端末と並ぶチャット UI を備える。遠隔・SSH の runtime や通知用のモバイルアプリもある。YC 支援。MIT。週間で約18,700★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/obsidianmd/obsidian-skills">obsidianmd/obsidian-skills</a></li>
+        <li><a href="https://github.com/stablyai/orca">stablyai/orca</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Web 標準スキルが機能 277・実例 209 まで広がる</h3>
+    <h3 class="article__headline">openworker が手元で動く作業エージェントと SDK を出す</h3>
     <div class="article__body">
-      <p>コーディングエージェントに今の Web プラットフォームの知識と互換性データを与え、古い書き方を標準の API へ寄せさせるスキル集である。この repo はその内容を書き・調整し・評価するための原本で、Chrome・Edge・Firefox・MDN の各チームが保守する。CSS・HTML・JavaScript にわたる<strong>277 の機能と 209 の実例</strong>を収め、accessibility や security、性能なども扱う。Apache-2.0。週間で約1,300★。</p>
+      <p>openworker は、日常の作業をこなすデスクトップアプリと、エージェントアプリを作る SDK を備えたオープンソースのプロジェクトである。アプリは調査・文章作成・コードのレビュー・作業の実行を、つないだツールをまたいで行い、予定実行や Slack からの起動もできる。利用者の端末で動き、クラウドのモデルや Ollama などのローカルモデルを選べる。<strong>操作の承認ゲート、ツール操作の記録、任意のサンドボックス</strong>を持つ。andrewyng 名義の repo で、MIT。週間で約2,900★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/GoogleChrome/modern-web-guidance-src">GoogleChrome/modern-web-guidance-src</a></li>
+        <li><a href="https://github.com/andrewyng/openworker">andrewyng/openworker</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>動画編集スキル ffmpeg-skill が 41 ツールを型付きで出す</h3>
+    <h3 class="article__headline">自律レッドチーム Decepticon が攻撃の連鎖を自動で回す</h3>
     <div class="article__body">
-      <p>コーディングエージェントに、手元の FFmpeg で動画を編集させる Agent Skill である。クラウドや API キーは不要で、Claude Code・Cursor・Codex などから使える。切り出し、字幕、画角変更、無音の除去、音量の正規化、書き出しといった処理を<strong>41 の型付きツール</strong>で提供し、うち 12 を stable、残りを beta とする。MCP サーバー経由でも呼べる。MIT。週間で約2,600★。</p>
+      <p>Decepticon は、偵察・侵入・権限昇格・横展開・C2 までの攻撃の連鎖を、報告書ではなく<strong>実際の手順として自動で回す</strong>自律型のレッドチームエージェントである。kill-chain の段階ごとに専門エージェントを置き、隔離した Kali Linux の中の tmux でコマンドを走らせる。見つけた情報は Neo4j のグラフに残せる。CLI・MCP サーバ・SDK を持ち、README は所有者の<strong>書面の許可なしに使うなと断る</strong>。XBOW の検証で104問中102問に通ったと自称する。Apache-2.0。週間で約3,300★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/kajisho5/ffmpeg-skill">kajisho5/ffmpeg-skill</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Stitch 連携のデザイン生成スキルが16種に整理される</h3>
-    <div class="article__body">
-      <p>Google のデザインツール Stitch の MCP サーバーと組み合わせて使う Agent Skills である。Claude Code・Cursor・Codex・Copilot などのエージェントが、デザインの作成や編集、フロントエンドコードからデザインへの変換、画面からコードの生成を行える。skill は <strong>stitch-design・stitch-build・stitch-utilities の三つの plugin に 16 種</strong>がまとまる。使うには Stitch の MCP の設定と認証が要る。Apache-2.0。週間で約2,900★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>調査スキル last30days が特許や採用ページも読む</h3>
-    <div class="article__body">
-      <p>一つの話題を Reddit・X・YouTube・Hacker News・Polymarket など横断して調べ、<strong>反応の大きさで並べた出典付きの brief</strong> にまとめる Agent Skill である。<code>/last30days</code> で呼ぶ。現在の v4 では、企業の話題で特許の出願や採用ページまで読み、未発表らしき兆しに印を付ける。良い comment の引用や Polymarket の予想オッズ、Yahoo Finance の株価も報告に添える。MIT。週間で約4,600★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/mvanhorn/last30days-skill">mvanhorn/last30days-skill</a></li>
+        <li><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">エージェントに環境とブラウザを与える</h2>
+  <h2 class="topic__title">エージェントに skill とプラグインを足す</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>個人用エージェント nod が Telegram や WhatsApp から動く</h3>
+    <h3 class="article__headline">archify がコードや計画から対話型の図を作る</h3>
     <div class="article__body">
-      <p>ワークフロー自動化の n8n を作るチームによる、手元の PC やサーバーで動くオープンソースの個人用エージェントである。Gmail・Calendar・Web をまたいで、未払い請求の催促、通話前の要約作り、試用の解約といった用事をこなす。<strong>操作の前に必ず承認を求める</strong>。使うモデルは利用者が選び、専用アプリのほか Telegram や WhatsApp からも指示を出せる。通話前の briefing の自動生成や、確認待ちの Slack 返信の下書きも備える。README は research preview だと断る。Apache-2.0。週間で約2,600★。</p>
+      <p>archify は、着想・計画・コードベースを、一枚で完結する<strong>対話型の HTML の図や説明</strong>に変える Agent Skill である。Claude Code・Codex・Cursor などのエージェントから使う。architecture・sequence・ERD を含む10種の図に対応し、repo を解析する Architecture Diagnosis、1080p の解説動画、pull request の案内といった機能を持つ。主ライセンスは Apache-2.0 で、過去の MIT 許諾も残る。週間で約4,600★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/n8n-io/nod">n8n-io/nod</a></li>
+        <li><a href="https://github.com/tt-a1i/archify">tt-a1i/archify</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Chrome DevTools を開く MCP が七つのスキルを備える</h3>
+    <h3 class="article__headline">Cursor が公式プラグインの仕様と市場を公開する</h3>
     <div class="article__body">
-      <p>起動中の Chrome を、コーディングエージェントに操作・観察させるツールである。MCP サーバーと CLI の形で配り、Puppeteer に基づく自動化、トレースによる性能分析、ネットワークやコンソールを使ったデバッグに使う。<strong>accessibility 監査や memory leak 追跡など七つのスキル</strong>を同梱し、使うツールを絞る <code>--slim</code> モードも持つ。公式対応は Google Chrome と Chrome for Testing。Apache-2.0。週間で約930★。</p>
+      <p>cursor/plugins は、AI コードエディタ Cursor の<strong>プラグインの仕様と公式プラグイン</strong>を集めた repo である。開発ツールやフレームワーク、SaaS 向けのプラグインを、それぞれ独自のディレクトリと manifest で収める。コードレビュー、ドキュメント、エージェントの手順、各種サービス連携まで幅広く揃う。検証とレビューを通った一部の第三者プラグインを<strong>自動でマージする</strong> pull request の仕組みも持つ。MIT。週間で約1,800★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">成果を点検してから進める</h2>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>計画を注釈する作業台 plannotator に Inbox が付く</h3>
-    <div class="article__body">
-      <p>AI コーディングエージェントの計画と成果物を、ブラウザ上で見て注釈するローカルのツールである。Claude Code・Codex・Gemini CLI など多くのエージェントに対応し、計画・仕様・Markdown に印を付けて feedback を返し、手元の変更や pull request のレビューもできる。新たに、エージェントからの質問やレビューが集まる <strong>Inbox</strong> と、差分を章立てして見せる guided review を備えた。ライセンスは Apache-2.0 か MIT の選択制。週間で約1,200★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Alibaba のレビュー CLI が Claude Code 超えを自称する</h3>
-    <div class="article__body">
-      <p>Git の差分を読み、変更されたファイルを LLM に送って行単位のコメントを返すレビュー CLI である。Alibaba 製で、決まった手順の pipeline とエージェントの分析を組み合わせ、NPE・スレッド安全性・XSS・SQL injection などのルールを内蔵する。差分向けの <code>ocr review</code> とファイルを丸ごと見る <code>ocr scan</code> を持つ。自社の benchmark（50 repo・200 PR・10 言語）では、同じモデルの Claude Code より<strong>適合率と F1 が高くトークンは約 9 分の 1</strong> だったとする。Apache-2.0。週間で約1,500★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/alibaba/open-code-review">alibaba/open-code-review</a></li>
+        <li><a href="https://github.com/cursor/plugins">cursor/plugins</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">アプリの土台をエージェント前提で作る</h2>
+  <h2 class="topic__title">生成 UI とデザインの素材</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Meta の design system Astryx が150超の部品を beta で配る</h3>
+    <h3 class="article__headline">openui が生成 UI の共通仕様を掲げて部品を配る</h3>
     <div class="article__body">
-      <p>Meta が社内で育ててきたという、React 向けのオープンソース design system である。React 19 以降と StyleX の上に<strong>150 を超える accessible なコンポーネント</strong>を揃え、利用側はビルド済みの CSS と型付きコンポーネントを取り込む。theme は CSS 変数で上書きし、CLI や dark mode、template も備える。chart 系の package はまだ canary のみで、全体も beta。MIT。週間で約1,400★。</p>
+      <p>openui は、「生成 UI の共通規格」を掲げる、フレームワークに依らない仕組みである。中核は、モデルの出力を流しながら描くために作った<strong>OpenUI Lang という小さな言語</strong>で、部品の一覧から system prompt を作り、token が届くそばから UI を描いていく。React・Vue・Svelte・Angular・SwiftUI・Jetpack Compose 向けの runtime を備える。OpenUI Lang は JSON より最大67%トークンが少ないと README は述べる。Slack や Discord へ対話的なメッセージも送れる。MIT。週間で約5,900★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/meta/astryx">meta/astryx</a></li>
+        <li><a href="https://github.com/thesysdev/openui">thesysdev/openui</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Office SDK の Univer を人と AI が同じ API で使う</h3>
+    <h3 class="article__headline">ブランドのデザインを写す DESIGN.md 集が広がる</h3>
     <div class="article__body">
-      <p>自前のアプリに表計算・文書・スライドの編集を組み込むための Office SDK である。この repo は編集・描画・数式計算と、アプリやエージェントが内容を読み書きする Facade API を含むオープンソースの中核を提供する。<strong>人と AI の双方が同じ API で扱える</strong>ことを掲げ、サーバー側の共同編集やファイルの入出力は商用モジュールが担う。中核は Apache-2.0。週間で約680★。</p>
+      <p>awesome-design-md は、有名サイトのデザインシステムを分析した<strong>DESIGN.md ファイルを集めた一覧</strong>である。各 DESIGN.md は、色・字送り・部品・レイアウト・余白・応答的な挙動をテキストで記した一枚で、コーディングエージェントがこれを読んで、その見た目に合う UI を作る。自分の project に一つ入れ、エージェントに合う画面を作らせる使い方を想定する。AI・開発ツール・金融・自動車など幅広い分野を収め、HTML の見本も付く。MIT。週間で約6,800★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/dream-num/univer">dream-num/univer</a></li>
+        <li><a href="https://github.com/VoltAgent/awesome-design-md">VoltAgent/awesome-design-md</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">実用アプリ</h2>
+  <h2 class="topic__title">新しい土台・実用プラットフォーム</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>家計アプリ Sure が Maybe を継ぐコミュニティ版として続く</h3>
+    <h3 class="article__headline">Laravel が Rust 版のフルスタックフレームワークを出す</h3>
     <div class="article__body">
-      <p>個人の家計を管理する personal finance アプリである。元になった Maybe Finance が開発を止めたため、その<strong>コードを有志が引き継いだ fork</strong> だと README は述べ、Maybe 社とは無関係だと断る。ブラウザや macOS・モバイルアプリ、API client、LLM エージェントから使え、AI アシスタントも備える。Docker での self-host や各種 PaaS への一括デプロイに対応する。Ruby on Rails 製。AGPLv3。週間で約930★。</p>
+      <p>Laravel for Rust は、PHP の Laravel が掲げる作法を Rust で実装した<strong>フルスタックの Web フレームワーク</strong>である。README は、routing、request の検証、ORM、データベースに依らない migration、background の queue、並行処理、耐久性のある workflow、real-time の broadcasting、Inertia による React・Vue の frontend 連携を挙げる。<code>laravel/rust</code> がアプリの土台、<code>laravel/rust-framework</code> がフレームワーク本体という構成を取る。MIT。週間でそれぞれ約950★・約350★。</p>
     </div>
     <details class="article__sources">
-      <summary>出典（1）</summary>
+      <summary>出典（2）</summary>
       <ul>
-        <li><a href="https://github.com/we-promise/sure">we-promise/sure</a></li>
+        <li><a href="https://github.com/laravel/rust">laravel/rust</a></li>
+        <li><a href="https://github.com/laravel/rust-framework">laravel/rust-framework</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Hermès 文字盤を任意の Apple Watch で使うアプリ</h3>
+    <h3 class="article__headline">Infisical が機密情報と証明書と権限を一括で守る</h3>
     <div class="article__body">
-      <p>本来は Hermès モデルだけが使える Apple Watch の文字盤を、ほかの Apple Watch でも使えるようにするアプリである。<strong>watchOS 27.0 から 27.3 beta 1 まで対応</strong>し、watchOS 26 は対象外とする。導入は iPhone と Apple Watch をペアにし、macOS では Sideloadly か Xcode、Windows では WatchBridge を使う。README は自己責任で使えと断る。MIT。週間で約250★。</p>
+      <p>Infisical は、機密情報・証明書・鍵・特権アクセス、そして<strong>AI エージェントのアクセスをまとめて管理する</strong>オープンソースの基盤である。機密情報まわりでは管理画面、同期、版管理、rotation、動的な機密情報を備える。ほかに証明書の発行と lifecycle 管理、鍵管理の KMS、セッション録画付きの特権アクセス管理を持つ。self-host でき、SDK・CLI・API を用意する。中核は MIT で、<code>ee</code> 配下は有料の企業向け機能。週間で約2,600★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/pookjw/HermesEnabler">pookjw/HermesEnabler</a></li>
+        <li><a href="https://github.com/Infisical/infisical">Infisical/infisical</a></li>
       </ul>
     </details>
   </article>
