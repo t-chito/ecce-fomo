@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Read Later — 2026年11月21日 | Ecce Fomo</title>
+<title>Read Later — 2026年12月12日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="Read Later — 2026年11月21日">
+<meta property="og:title" content="Read Later — 2026年12月12日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">Read Later</a></h1>
       <div class="masthead__meta">
-        <span>2026年11月21日（土）</span>
+        <span>2026年12月12日（金）</span>
         <span>今週の棚卸し</span>
       </div>
     </header>
@@ -31,194 +31,209 @@
     <main class="content">
       <section class="summary">
   <h2 class="summary__title">まとめ</h2>
-  <p>今週の保存39件は、AI に仕事をどう任せるかという一点に強く寄っている。ISUCON2026 の参加記が引き続き厚く、作り込んだハーネスより素の構成が伸び、人の仕事は「どこを見るか」の一言に残る、という具体像がさらに固まった。その土台として、出力を検証の仕組みで縛り人が読む範囲を狭める設計論と、判断だけを返す Decision Model が並ぶ。委任を受け止める組織・制度と帰属責任の設計は、依然として拾えていない。</p>
+  <p>今週の保存39件は、AI に仕事を任せる設計という一点にさらに強く寄っている。目を引くのは、これまで漠然と語っていた「ハーネス」が <strong>ハーネスエンジニアリング</strong>という名前の分野として定義され、モデル自体は基盤へ沈む、という語彙の確立が複数の記事で同時に起きていることだ。委任の対象も、PR の往復全体をエージェントの閉ループへ渡す方向と、ソフトウェアファクトリー・常駐 Bot として束ねる方向へ具体化した。品質を機械で確かめる層は、テストや lint を越えて Lean の形式検証や property ベースの「法則」まで降りてきた。</p>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title"><span class="article__badge">続報</span>ISUCON2026 は「ハーネスを削る」と「どこを見るか」に行き着いた</h2>
+  <h2 class="topic__title"><span class="article__badge">続報</span>「ハーネスエンジニアリング」が言葉として定まりモデルは基盤へ沈む</h2>
   <article class="article">
     <div class="article__body">
-      <p>ISUCON2026 の参加記が大量に流れ込み、共通して出てくるのは「作り込んだハーネスはむしろ邪魔になった」という逆説である。優勝者は3か月かけて評価環境を整え、full（作り込み）・bare（素）・lite（当日）を同じ基準で比べた結果、bare が full を上回ったため当日構成を bare から足し直した。別の参加者は感想戦で規約・手順・スキルをほぼ全て消し、約6万点から61万点まで伸ばしている。今回の問題は地域をまたぐ DB 往復が律速で、画像を DB から外す・PgBouncer・署名計算を別の台へ、といったアーキテクチャ変更が点を動かしたが、エージェントは保守的で大きな変更を自分からは出さず、人が気づくまで入らなかった。</p>
+      <p>これまで各人が自己流で使っていた「ハーネス」が、定義を持つ分野の名として共有され始めた。中心にあるのは Agent = Model + Harness という整理で、基盤モデル以外のすべて（サンドボックス・ツール・スキル・lint・メモリ）がハーネスである。前提として、普段使いのテキスト推論ではモデル差が消えつつあり、モデルはユーティリティとして低レイヤーへ降りる、という見立てがある。差を生むのはモデルでなくハーネスとコンテキストだ、という主張が各所でそろった。</p>
       <ul>
-        <li>差を生むのはモデルの賢さでなく環境側である。優勝者は評価の仕組みに最も手をかけ（issue は評価 409 件に対し競技エージェントが 391 件）、評価環境のバグがエージェントの判断を誤らせた例まで洗い出している。</li>
-        <li>削るほど伸びた。1 変更 1 ベンチ・フェーズ分割・探索記録といった人間向けの手順はトークンを食い、大きな書き直しを選ばせなかった。残す価値があったのは、目標を毎ターン入れ直す Stop フックと、頭打ちで観点を返す監査役だけだった。</li>
-        <li>人が効いたのは「どこを見るか」の一言だった。回数や手順を縛る指示は行動を変えず、「全てを疑って」「勝手に上限を決めるな」「マニュアルを読み直せ」といった、視点を外から揺らす言葉がスコアを跳ねさせた。</li>
-        <li>エージェントは大胆なアーキテクチャ変更に保守的で、人間基準の工数見積もりで致命的な改善を却下することもある。大きな変更を人が判断するまでの時間がボトルネックになった。</li>
+        <li>ハーネスには下位分類が要る。行動の前に導く Guide と後で観測し直す Sensor、決定論的な Computational と確率的な Inferential という軸が提案されている。Computational でできることを Inferential でやると無駄、という会話ができる語彙がほしい、という段階である。</li>
+        <li>残るハーネスと腐るハーネスがある。手順を細かく縛る HOW はモデルが賢くなると邪魔になり、完了条件・検証ループ・コンテキスト・権限という WHAT は組織の資産として残る。工場の電化が40年間生産性を上げず、ラインを組み直して初めて効いた歴史と重ねる論もある。</li>
+        <li>ハーネスは測って最適化する対象になった。Strands Evals は、システムプロンプトやツールの説明、effort などを最適化対象として宣言し、学習・検証・テストにケースを分けて自動探索する。同じモデルと同じタスクでも、ハーネスの違いだけで費用が2倍以上変わったと報告されている。</li>
       </ul>
       <p class="article__pick-label">全文を読む価値がある記事</p>
       <ul>
-        <li><a href="https://zenn.dev/luvtechno/articles/isucon2026-preparation">ISUCON2026 で優勝しました（準備編）</a>：3か月・issue 927・評価 run 159・延べ674時間を数字で開示し、full→bare の逆転と評価環境づくりの難しさを一次情報で書いた、この号で最も読む価値がある長編。</li>
-        <li><a href="https://zenn.dev/ojey/articles/isucon2026-kansousen">ISUCONから学ぶAIとの付き合い方</a>：同じ Claude Code で、ハーネスを削り指示を変えるだけで約10倍に伸ばした過程を、時刻つきの指示ログで追える。</li>
-        <li><a href="https://zenn.dev/5alt_nacl/articles/isucon2026-solo-ai-agent">ISUCON2026 ソロ参加記：自作ハーネスで Claude Code をほぼ無人運転した</a>：無人運転の構成・規約・通知設計を具体的に示し、1位との差がどこで開いたかを自分の手順書の制約まで遡って分析している。</li>
+        <li><a href="https://zenn.dev/finatext/articles/a6d0bed1c06f90">ハーネスエンジニアリングの定義を知っておこう</a>：Agent = Model + Harness の定義と、Guide/Sensor・Computational/Inferential という下位分類を短くまとめた、この語彙の現在地を押さえられる一本。</li>
+        <li><a href="https://zenn.dev/google_cloud_jp/articles/how-to-think-about-ai-in-2027">2027年、AI をどう捉えるか</a>：モデルの基盤化を OSI 参照モデルで例え、残るハーネスと腐るハーネスの区別を Gartner や DORA、工場電化の J カーブまで引いて裏づけた、2027年の見取り図。</li>
+        <li><a href="https://zenn.dev/aws_japan/articles/strands-harness-optimizer">Strands Evals Harness Optimization でエージェントを最適化しよう</a>：ハーネスの各部品を宣言して自動探索させる仕組みを、最小構成のコードと実行結果で具体的に追える。</li>
       </ul>
     </div>
     <ul class="article__sources">
-      <li><a href="https://zenn.dev/luvtechno/articles/isucon2026-preparation">ISUCON2026 で優勝しました（準備編）</a></li>
-      <li><a href="https://zenn.dev/ojey/articles/isucon2026-kansousen">ISUCONから学ぶAIとの付き合い方</a></li>
-      <li><a href="https://zenn.dev/5alt_nacl/articles/isucon2026-solo-ai-agent">ISUCON2026 ソロ参加記：自作ハーネスで Claude Code をほぼ無人運転した</a></li>
-      <li><a href="https://zenn.dev/tokium_dev/articles/2026-11-10-isucon2026">o11y基盤とAIで戦ったISUCON2026参加記（126,634点・126位）</a></li>
-      <li><a href="https://zenn.dev/smasui/articles/1e38c0d5881ac9">ISUCON 2026参加記</a></li>
+      <li><a href="https://zenn.dev/finatext/articles/a6d0bed1c06f90">ハーネスエンジニアリングの定義を知っておこう</a></li>
+      <li><a href="https://zenn.dev/google_cloud_jp/articles/how-to-think-about-ai-in-2027">2027年、AI をどう捉えるか</a></li>
+      <li><a href="https://zenn.dev/aws_japan/articles/strands-harness-optimizer">Strands Evals Harness Optimization でエージェントを最適化しよう</a></li>
     </ul>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">「人は意思決定だけ」に寄せる個人・全社のハーネス設計</h2>
+  <h2 class="topic__title"><span class="article__badge">続報</span>PR の往復から人を外し「承認」から「検証」へ移す</h2>
   <article class="article">
     <div class="article__body">
-      <p>競技の外でも、「人は意思決定だけ、実装・検証・記録はエージェント」という運用が具体化している。共通するのは、賢いプロンプトでなく、エージェントが自分で読み書きし検査できる構造（規約の正本・タスク単位の記録・置き場・lint）を外側に用意する発想である。個人は数十セッションを並行させて確認と判断だけを行い、全社基盤はアクセス制御とサンドボックスで、承認なしに走らせる土台を作る。</p>
+      <p>AI が差分を量産し、PR 作成者もレビュワーも AI の出力をコピペするだけになると、AI 同士なら1分の往復に人が2人挟まって何時間も足すことになる。この「ダブルミートプロキシ」を避ける唯一の手は、作成・検証・レビュー・修正の閉ループから人を外し、AI と機械で直接回すことだ、という主張が立った。鍵は、エージェントが自分の成果物を検証し、失敗すれば直し、成功するまで自律で回す Verification を組織のインフラとして整えることにある。</p>
       <ul>
-        <li>プロンプトより構造。訂正の行き先を種類ごとに決めておくと、別セッションのエージェントが決定の原文の行まで辿って矛盾を指摘できる。CLAUDE.md は「守られる保証のないコンテキスト」なので、確実に残したいものは hook と lint に寄せる。</li>
-        <li>人の仕事は「ゴール設定」と「止まる条件への回答」に絞られる。止まってよいのは破壊的操作・外部送信・範囲変更・価値判断の4つだけにし、次アクションもエージェントに提案させてワンタップで返す運用が現れている。</li>
-        <li>全社基盤では、安全を by design で作ることが、そのままコンテキスト供給＝性能に効く。サンドボックスにクレデンシャルを置かず egress をプロキシで絞り、情報区分ごとのサービスアカウントで権限の抜け道を塞ぐ。</li>
-        <li>pstack の思想（証拠がなければ完了と認めない・書いた本人に採点させない・足す前に引く）が、Ubie の Uvin のベースとして実運用に入っている。思想とプロダクトがつながってきた。</li>
+        <li>読む量の勝負を人が挑んだ時点で負けが決まる。SpaceX の例では個人で月約3000件・チームで月約11000件の PR を出し、1日150件・約3分に1件の差分を人が全部読むのは不可能だ。コード理解は「全部読んで覚える」から「必要なときに AI に引き出す」へ移る。</li>
+        <li>承認と検証を切り離す論が別記事でも出た。これまで一体だった「誰が承認したか」と「妥当性がどう検証されているか」が、AI が判断に関わると分かれる。品質保証の中心を人の承認から検証できる仕組みへ移し、妥当性を論理的・経験的・規範的の3つに分けて見る。</li>
+        <li>それでも帰属責任は人に残る。出荷された変更には必ず人が責任を持つが、全行を目で追って LGTM することだけが責任ではない。何を作るか決め、壊してはいけない境界を引いて機械で守る設計も責任の果たし方になる。設計・仕様のレビューを AI に委ねる条件はまだ整っていない、という慎重な線も引かれた。</li>
       </ul>
       <p class="article__pick-label">全文を読む価値がある記事</p>
       <ul>
-        <li><a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">自分の代わりに動くAgentへ。Claude CodeとCodexで作る自律改善ハーネス</a>：規約・台帳・文脈・記録・検査の5分割、hook・doctor・共有ボードまで、実物の Markdown と設定つきで4か月の運用を書いた、設計の教科書になる長編。</li>
-        <li><a href="https://zenn.dev/ubie_dev/articles/45501469c9c044">Software Factoryの先へ：全社の仕事をAI-NativeにするUbieの内製クラウドエージェント基盤</a>：Sandbox-as-a-tool、情報区分ごとのアクセス制御、自律改善の Outer Loop を、全社を AI-Native にする基盤の思想として語る。</li>
-        <li><a href="https://zenn.dev/kingyosun/articles/kukuri-ai-dev">意思決定だけで週100コミット積むAI開発手法</a>：52.8万行を個人で週100コミット、2度の破綻を経て「受入条件は利用者の操作と観測で書く」「割り切りを設計原則に残す」へ至った一次の反省。</li>
+        <li><a href="https://zenn.dev/karamage/articles/9448158b5e898f">PRレビューのダブルミートプロキシ問題</a>：人をループから外す構図を、実際に起きた問題と「ループの中の対処／ループの外の環境整備」の対比表で示し、Verification を競争優位の源泉に据えた。</li>
+        <li><a href="https://qiita.com/pyto86pri/items/6b4bf4589d302aa90c11">責任から検証へ ― AI 時代のレビューを考える</a>：妥当性の3分類と、PR のリスクで人の関与を L0〜L3 に振り分ける基準を自チームの現状評価つきで言語化した、帰属責任の設計に踏み込む労作。</li>
       </ul>
     </div>
     <ul class="article__sources">
-      <li><a href="https://zenn.dev/nttdata_tech/articles/9562962cc181a1">自分の代わりに動くAgentへ。Claude CodeとCodexで作る自律改善ハーネス</a></li>
-      <li><a href="https://zenn.dev/ubie_dev/articles/45501469c9c044">Software Factoryの先へ：全社の仕事をAI-NativeにするUbieの内製クラウドエージェント基盤</a></li>
-      <li><a href="https://zenn.dev/kingyosun/articles/kukuri-ai-dev">意思決定だけで週100コミット積むAI開発手法</a></li>
-      <li><a href="https://zenn.dev/andoshin11/articles/ba68b39ef9a8ce">毎月6,000 AI Agentsを捌くためにキーボードを捨てた話</a></li>
-      <li><a href="https://zenn.dev/karamage/books/50c18e52e7d19e">pstack 完全ガイド ─AIエージェントに雑なコードを書かせない技術─</a></li>
+      <li><a href="https://zenn.dev/karamage/articles/9448158b5e898f">PRレビューのダブルミートプロキシ問題</a></li>
+      <li><a href="https://qiita.com/pyto86pri/items/6b4bf4589d302aa90c11">責任から検証へ ― AI 時代のレビューを考える</a></li>
+      <li><a href="https://gigazine.net/news/20261124-claude-ship/">AIがプルリクエストのレビューや修正を行い自動承認までしてくれる「Claude Ship」が登場</a></li>
     </ul>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title"><span class="article__badge">続報</span>AI の出力を検証で縛り、人が読む層を狭める</h2>
+  <h2 class="topic__title"><span class="article__badge">続報</span>自律エージェントをファクトリーと常駐 Bot で束ねる</h2>
   <article class="article">
     <div class="article__body">
-      <p>AI が爆速で差分を出すほど、人が読む代わりに品質を仕組みへ移す話が厚い。鍵は2つある。AI に毎回やらせず判断を一度プログラムへ変えること、そして機械で確かめられない層だけを人に残すことである。</p>
+      <p>人が閉ループの外へ出ると、次の問題はエージェント群をどう束ねるかになる。今週はそれが2つの形で具体化した。1つは依頼を登録すると実装・レビュー・取り込みまで流れるソフトウェアファクトリー、もう1つは役割と記憶を持って常駐し、Slack やイベントから仕事を受ける Bot である。共通するのは、進め方と「どこで止めて人に返すか」を外側に設計し、エージェントは差し替え可能な部品として扱う発想だ。</p>
       <ul>
-        <li>「実行させるな、コンパイルさせろ」。演習データから全 E2E を生成するメタテスト、grep で悪いテストを検出、Stryker のミューテーションでテストの穴を測る、など判断を定型処理に落とす。一度コンパイルすればトークンゼロで同じ結果が出る。</li>
-        <li>カバレッジの量産は AI に向くが、テストが通ることもカバレッジが上がることも正しさを保証しない。常に500を返すバグに500を期待するような無価値なテストが混じるため、モックの制限や private を直接テストしないといったトレードオフの判断は人が担う。</li>
-        <li>QA の3事例は「AI に全部読ませず、プログラムで候補を絞ってから判断だけ任せ、AI が出した数字は検算する」に収束した。毎回同じ答えが要る照合には AI を使わない。</li>
-        <li>ルール自体も検査対象になる。Turtle と lint で must/mustNot の矛盾や例外の抜けを CI で止める。コードを読まずにマージする no-look-merge は、品質確認だけでなく「見逃しの責任を組織が引き受ける」合意がないと成立しない。</li>
+        <li>ファクトリーは CI/CD の延長では作れない。ガードレールがエージェントの書き換えられる場所にあると安全にならないのでリポジトリ外へ出す。状態遷移は TLA+ などで形式検証し、誰にも気づかれず止まるイシューの経路を既存テストが見つけられないまま発見した例がある。多くのノウハウは過渡期の「バッドノウハウ」なので、捨てられる設計にする、という割り切りも出た。</li>
+        <li>止める条件と再開条件を状態として持つ。オーケストレーターは作業状態を1つのストアに保存し、プロセスの観測で進行を判断する。判断が必要なら理由を添えて人に返し、復旧できると分かったものから自動化を広げる。起動を確認できない間は実行枠を保持して二重起動を防ぐ、という堅さまで設計されている。</li>
+        <li>常駐 Bot は日常業務の場からエージェントを呼び、成果物の確認まで一貫して扱う。SOUL.md に役割、MEMORY.md に学びを置き、使うほど自己改善する。朝のタスク棚卸し、PR の一次レビュー下書き、会話記録から自分の指摘を拾って CLAUDE.md や hook へ昇格させる改善サイクルなど、作り込んだ実運用が公開された。</li>
       </ul>
       <p class="article__pick-label">全文を読む価値がある記事</p>
       <ul>
-        <li><a href="https://zenn.dev/daiaoki/articles/webterm-ai-era-testing">AIが爆速で開発する時代の、自動テストとの向き合い方</a>：「AI は回り道をしない、回り道を選ぶのは人間」という結論に、純粋関数の核・メタテスト・特性テスト・テスト選択という具体で辿り着く、設計とテストの関係を考え直させる一本。</li>
-        <li><a href="https://zenn.dev/applibot_tech/articles/6b8ec8d196634b">QA効率化におけるAI活用事例</a>：差分チェック・不具合数予測・静的照合の3つとも「AI は絞り込んだ候補の判定役」に落ち着いた役割分担を、トークン削減や誤検知対策の数字つきで示す。</li>
-        <li><a href="https://qiita.com/Dingu-suke/items/b5318ef2040a9f59224a">AI「テスト通りました」← これ､本当？ Stryker でテストの穴を塞いだ話</a>：ミューテーションテストで「通っているが何も確かめていないテスト」を具体例と mutation score で暴いた、検証の物差しの作り方。</li>
+        <li><a href="https://qiita.com/uehaj/items/8fec0c0f5488007fffea">ソフトウェアファクトリーをつくってわかった14の教訓</a>：ファクトリーの型の分類から、Docker への隔離、TLA+ での状態検証、イジェクタビリティの設計まで、実装の勘所を14の教訓に落とした、この分野の設計論の一次情報。</li>
+        <li><a href="https://zenn.dev/contrea/articles/8f46067b3071da">Orca Botsが便利すぎたので色々作ってみた</a>：朝のまとめ・一次レビュー・改善サイクルの3 Bot を、実際の作成チャット文・SOUL.md・MEMORY.md 全文つきで示し、常駐 Bot に何をどう禁じ何を任せるかが丸ごと読める。</li>
+        <li><a href="https://zenn.dev/shimpeiws/articles/ef7a2c8d910b46">ソフトウェアファクトリのオーケストレーター、taisanを公開した</a>：止める条件と再開条件を実行モデルに組み込む設計を、起動確認できないときの二重起動防止まで含めて具体的に説明している。</li>
       </ul>
     </div>
     <ul class="article__sources">
-      <li><a href="https://zenn.dev/daiaoki/articles/webterm-ai-era-testing">AIが爆速で開発する時代の、自動テストとの向き合い方</a></li>
-      <li><a href="https://zenn.dev/litalico/articles/20261029-test-with-ai">AIでテストカバレッジを23%から84%に引き上げた方法</a></li>
-      <li><a href="https://zenn.dev/applibot_tech/articles/6b8ec8d196634b">QA効率化におけるAI活用事例</a></li>
-      <li><a href="https://qiita.com/Dingu-suke/items/b5318ef2040a9f59224a">AI「テスト通りました」← これ､本当？ Stryker でテストの穴を塞いだ話</a></li>
-      <li><a href="https://zenn.dev/nrs/articles/c777388530aa84">コードを読まずにマージするために必要なこと</a></li>
-      <li><a href="https://zenn.dev/hma2moto/articles/turtle-agent-rules-pros-cons">CLAUDE.md や SKILL.md のルールを Turtle で書き、ルールの書き間違いや矛盾を lint で検査してみた話</a></li>
-      <li><a href="https://zenn.dev/rimo/articles/12d6a7b1c58fcd">ESLint から oxlint へ。lint が 50 倍速くなるまでの移行の記録</a></li>
+      <li><a href="https://qiita.com/uehaj/items/8fec0c0f5488007fffea">ソフトウェアファクトリーをつくってわかった14の教訓</a></li>
+      <li><a href="https://zenn.dev/shimpeiws/articles/ef7a2c8d910b46">ソフトウェアファクトリのオーケストレーター、taisanを公開した</a></li>
+      <li><a href="https://zenn.dev/contrea/articles/8f46067b3071da">Orca Botsが便利すぎたので色々作ってみた</a></li>
+      <li><a href="https://zenn.dev/kg_motors_mibot/articles/orca-bot-intro">Orca Botsが良さそう、何ができるのか</a></li>
+      <li><a href="https://zenn.dev/kra8/articles/777dd3cd435e89">Orca使ってないやつおるか？</a></li>
+      <li><a href="https://qiita.com/jagaimo_daisuki/items/4d217d20896354747d82">Herdrで自分好みのterminalを作る</a></li>
+      <li><a href="https://gigazine.net/news/20261203-openai-dots-for-chatgpt-plus/">OpenAIが常時稼働型AIエージェント「Dots」をChatGPT Plusユーザーにも提供開始</a></li>
+      <li><a href="https://uxdaystokyo.com/articles/ux-muse-agoda-approval/">UXから読む Muse × Agoda：承認が見えない予約体験</a></li>
     </ul>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title"><span class="article__badge">続報</span>判断モデルと、先回りする個人エージェント</h2>
+  <h2 class="topic__title"><span class="article__badge">続報</span>品質を機械で確かめる層が形式検証と「法則」まで降りた</h2>
   <article class="article">
     <div class="article__body">
-      <p>文章を生成せず確率や選択肢だけを返す Decision Model の実力検証と、指示を待たず先回りする個人エージェントが並ぶ。判断そのものを部品として、検索や検証に差し込む方向が続いている。</p>
+      <p>AI の出力を仕組みで縛る話は今週、テストや lint を越えて形式検証と property ベースの「法則」まで降りてきた。狙いは、人が全組み合わせを追う代わりに、「どの入力でも成り立つ性質」を機械に確かめさせることだ。例を並べるテストでは書いた組み合わせしか見られないが、法則や定理は扱える入力の「面」を一度に押さえられる。AI に毎回判断させず、判断を一度プログラムや定理へ変える発想が共通している。</p>
       <ul>
-        <li>Decision Model（Jev・Decisions・Clef）は、はっきりした欠陥の検出や検索結果の事後フィルターでは最上位の生成 LLM と同程度で、応答0.16秒・費用は生成 LLM の3〜25分の1と速く安い。ただし条件を1つ削った微妙な情報不足は8割以上を見逃し、閾値は手元のデータで決め直す必要がある。</li>
-        <li>Gemini Decisions は動画を直接入力して道具や状態を判定でき、Jev×scikit-learn は問い合わせを6つの確率特徴量に変えて分類器に差す。判断モデルを前処理・検証の部品として使う実験が増えている。</li>
-        <li>Meta の Muse は、承認を Sentinel が握り本物の認証情報を見せない設計の先回り型（proactive）エージェント。利用者が dots と Muse を役割分担させ、AI 同士をファイル越しに議論させる試みまで現れた。</li>
+        <li>仕様を法則として書き、実装と突き合わせる。TanStack Oracles は property・model・mutation の3手法を Oracle と gap check にまとめ、仕様から書いたモデルの答えと実装の答えを多数の入力で比べ、どの法則も検出できない変異を穴として報告する。何も判定していない空のテストを calibration で弾く仕掛けも入る。pstack を使った無人実行でも、できたコードを1か所ずつ壊した8通りでテストが落ちるかを確かめ、落ちなかった変異からコードの死んだ分岐を削っていた。</li>
+        <li>認可や業務ルールは Lean で証明する。Google Drive 風の権限モデルを Lean で書いて全パターンを総当たりで証明し、仕様から45通りの期待値を生成して Go 実装と照合する例、NL2SQL が生む SQL を Lean の検査器にかけ、業務ルール違反240件を見逃し0で検出した例が並ぶ。証明は AI に書かせ、人は仕様の正しさと sorry や公理の悪用だけを確かめる。</li>
+        <li>評価そのものも設計対象だ。E2E は自然言語のゴールと決定論的ロケーターを混ぜ、キャッシュで実行コストを抑える。LLM アプリの評価には「成功の未定義」「汎用指標の盲信」「集計だけ見て人手確認しない」など7つのアンチパターンが整理された。仕様書を捨てて受け入れ条件を唯一の真実源にする開発フローの提案もある。</li>
       </ul>
       <p class="article__pick-label">全文を読む価値がある記事</p>
       <ul>
-        <li><a href="https://zenn.dev/genax_corp/articles/20261109-judge-models-faq-check">Decision ModelはFAQの回答の確認と問い合わせの振り分けに使えるか</a>：FAQ の確認から振り分けまで8段で Decision Model と生成 LLM を横並び比較し、得意・不得意と閾値調整の要否を数字で示した、採否の判断材料になる労作。</li>
-        <li><a href="https://qiita.com/kazutoyamaura/items/80488a5d5d1ad5a5fc46">最近話題のMuseとは</a>：先回り型エージェントの UX と、専用 VM・Sentinel・ダミートークンという権限設計を具体的に紹介している。</li>
+        <li><a href="https://zenn.dev/dress_code/articles/113cf87a4b76e6">TanStack Oracles を導入して、仕様を法則で守るテストを始めました</a>：property・model・mutation を束ねた新フレームワークを、最小の状態遷移例から実プロジェクトの許可判定への導入まで、gap の閉じ方や CI 組み込みのつまずきつきで追える実装記録。</li>
+        <li><a href="https://qiita.com/keleveni/items/ad2aae81f1dd45960bf0">定理証明支援系 Lean で、Web アプリケーションの認可を網羅的に検証する</a>：Lean で仕様の性質を全入力で証明し、そこから生成した全組み合わせの期待値で実装を照合する手法を、意図的に入れた3種の不具合の検出まで示した、形式検証の実地の入り口。</li>
+        <li><a href="https://qiita.com/yuji-arakawa/items/f3e36061a023408c2d23">AIが生成したSQLをLeanで形式検証してみた！</a>：NL2SQL に業務ルールを守らせる検査器を健全性定理で裏づけ、672件の生成 SQL を見逃し0・誤検知0で分類した数字を残している。</li>
       </ul>
     </div>
     <ul class="article__sources">
-      <li><a href="https://zenn.dev/genax_corp/articles/20261109-judge-models-faq-check">Decision ModelはFAQの回答の確認と問い合わせの振り分けに使えるか</a></li>
-      <li><a href="https://qiita.com/kataoka_se_sionic/items/6bd2eb0b767b6e10fe6a">Gemini Decisions による動画の判定</a></li>
-      <li><a href="https://qiita.com/ryosuke_ohori/items/3604de1da2af5c28dc9b">Jev × scikit-learnで問い合わせを仕分ける：文章を6つの確率特徴量に変える</a></li>
-      <li><a href="https://qiita.com/kazutoyamaura/items/80488a5d5d1ad5a5fc46">最近話題のMuseとは</a></li>
-      <li><a href="https://qiita.com/enoshiman/items/7bbe521d2d094f4d3e81">dots vs Muse</a></li>
+      <li><a href="https://zenn.dev/dress_code/articles/113cf87a4b76e6">TanStack Oracles を導入して、仕様を法則で守るテストを始めました</a></li>
+      <li><a href="https://qiita.com/keleveni/items/ad2aae81f1dd45960bf0">定理証明支援系 Lean で、Web アプリケーションの認可を網羅的に検証する</a></li>
+      <li><a href="https://qiita.com/yuji-arakawa/items/f3e36061a023408c2d23">AIが生成したSQLをLeanで形式検証してみた！ - NL2SQLに業務ルールを守らせる</a></li>
+      <li><a href="https://zenn.dev/tsuemura/articles/81194bee65de6a">AIエージェント時代のE2E自動テストフレームワーク "e2e" について</a></li>
+      <li><a href="https://zenn.dev/ubie_dev/articles/81194bee65de6a">AIエージェント時代のE2E自動テストフレームワーク "e2e" について（ubie_dev）</a></li>
+      <li><a href="https://qiita.com/shouheitakai/items/2fa8fadb7ec7758c1890">仕様書のいらない、AI時代の新開発フロー作ってみた</a></li>
+      <li><a href="https://zenn.dev/aishift/articles/7246500ac3064f">LLMアプリケーション評価のアンチパターン7選</a></li>
+      <li><a href="https://gigazine.net/news/20261124-google-gbench-benchmarking-framework/">GoogleがAIの性能測定ツール「gBench」をオープンソース化</a></li>
+      <li><a href="https://zenn.dev/canly/articles/ca6875cd79539f">寝てる間に自動で動くAIエージェントを誰でも作れる：10分でわかる pstack 実践ガイド</a></li>
     </ul>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title"><span class="article__badge">続報</span>運用とセキュリティを手元で固める</h2>
+  <h2 class="topic__title">コンテキストを作って渡す設計が Memory・RAG・リサーチで整理される</h2>
   <article class="article">
     <div class="article__body">
-      <p>任せる範囲が広がるほど攻撃面も広がるので、運用とセキュリティを手で確かめる話が続く。軸は「使い捨ての隔離環境」と「攻撃を自分のアプリに仕掛けさせる」である。</p>
+      <p>ハーネスの価値がコンテキストに移るなら、次は「何を、どこで管理し、どう渡すか」が問われる。今週はこの供給側が、Memory・RAG・リサーチ・画面接続の各面で地に足のついた整理を受けた。共通する判断は、専用の仕組みを足す前に既存の DB や検索で足りないかを問い、本当に差分が必要なところにだけ新しい機構を入れる、という引き算の設計である。</p>
       <ul>
-        <li>AI ペンテストの Shannon は、開発環境ごと EC2 に閉じ込めて使い捨てで回す構成に落ち着く。実測は Rails アプリで約2時間・$110、攻撃の検証が費用の半分を占めた。Cyber Verification は Console 組織で別途申請が要り、API キーは最長7日。</li>
-        <li>おとり（Canarytokens）で不審アクセスを検知し、コミット前フックで TruffleHog を走らせ終了コード2でシークレット入りコミットを止める、と防御も手元の仕組みで固める。</li>
-        <li>自宅サーバーの公開は Cloudflare Tunnel + Access でポートを開けず認証も肩代わりさせ、AI エージェントにはサービストークンと許可リストで絞った権限だけを渡す。</li>
+        <li>長期 Memory は専用製品を意味しない。短期と長期の違いは保存期間でなく「同じ会話を引き継ぐか／別の会話で再利用するか」だ。業務の正本は業務 DB に置き、Memory で承認ルールを上書きさせない、利用者間を分離する、といった制御が要る。自動抽出の機構は、導入効果が追加コストとリスクに見合うときだけ採る。</li>
+        <li>RAG は死なずに増えている。2026年の手法はベクトル・Graph・Agentic・ツリー探索・ロングコンテキスト・マルチモーダルの6系統に分類された。モデルが賢くなりノイズに強くなったこと、長コンテキストとキャッシュが安くなったこと、速く安い判断モデルが出たことで、「似たものを探す」から「どこを読むか判断する」へ発想が移る。Claude Code の grep 型検索もこの文脈にある。</li>
+        <li>散らばった知識を集約し、画面への渡し方もそろえる。SKILL.md の肥大化を共通コンテキストの置き場へ切り出すと正答率そのままでトークンを27%削減できた例、コードベースの Wiki を根拠行に紐づけて変更箇所だけ更新する OpenWiki、エージェントと画面の通信を共通規格 AG-UI へ揃える設計が並ぶ。</li>
       </ul>
       <p class="article__pick-label">全文を読む価値がある記事</p>
       <ul>
-        <li><a href="https://zenn.dev/arm_techblog/articles/9c5a29e37d1522">Anthropicから毎月もらえるAPIクレジットで、AIペンテストツールShannonを回してみた</a>：クレジットの使い道として AI ペンテストを実際に回し、CVP 申請の落とし穴・隔離環境・1回あたりの時間と費用を具体的な数字で残した、導入前に効く実地レポート。</li>
+        <li><a href="https://qiita.com/kikuziro/items/580da6efb303b01d9ec0">「RAGは死んだ」←むしろ増えてね？ 2026年RAG大全</a>：2026年の RAG を6系統に整理し、各手法の得意・不得意と、なぜ発想が「探す」から「判断する」へ移ったかまで見渡せる、この分野の地図になる一本。</li>
+        <li><a href="https://zenn.dev/taru_neko/articles/ai-agent-memory-architecture-2026">AIエージェントのMemory設計 ― 会話履歴・業務データ・長期Memoryの使い分け</a>：経費精算を例に、短期・長期 Memory と既存 DB・RAG の役割を切り分け、専用の長期 Memory を採用すべき条件まで落とした、設計判断の基準になる整理。</li>
+        <li><a href="https://zenn.dev/holy_fox/articles/016f9efb4eb4d6">表面をなぞるだけでは終わらせないAIリサーチのためのスキル、"grove-insight"と"grove-search"</a>：ディープリサーチが浅い原因を検索力と組み直しの欠如に分け、AB-MCTS を借りた並列探索スケジューラの設計まで開示した、他に無い切り口。</li>
       </ul>
     </div>
     <ul class="article__sources">
-      <li><a href="https://zenn.dev/arm_techblog/articles/9c5a29e37d1522">Anthropicから毎月もらえるAPIクレジットで、AIペンテストツールShannonを回してみた</a></li>
-      <li><a href="https://gigazine.net/news/20261111-canarytokens/">無料でおとりを設置して不審な操作を検知できる「Canarytokens」</a></li>
-      <li><a href="https://qiita.com/CircleCIJapan/items/00c07ba3c040a8d2e84d">Claude Code のコミット前フックで TruffleHog を実行し、シークレット入りのコミットを止める</a></li>
-      <li><a href="https://zenn.dev/bisque/articles/home-server-cloudflare-tunnel-access">自宅サーバー上のアプリケーションを Cloudflare Tunnel + Access で安全に公開する</a></li>
+      <li><a href="https://qiita.com/kikuziro/items/580da6efb303b01d9ec0">「RAGは死んだ」←むしろ増えてね？ 2026年RAG大全</a></li>
+      <li><a href="https://zenn.dev/taru_neko/articles/ai-agent-memory-architecture-2026">AIエージェントのMemory設計 ― 会話履歴・業務データ・長期Memoryの使い分け</a></li>
+      <li><a href="https://zenn.dev/holy_fox/articles/016f9efb4eb4d6">表面をなぞるだけでは終わらせないAIリサーチのためのスキル、"grove-insight"と"grove-search"を開発しました。</a></li>
+      <li><a href="https://zenn.dev/google_cloud_jp/articles/knowledge-studio-skills-consolidation">SKILL.md の肥大化に効く Knowledge Studio 紹介</a></li>
+      <li><a href="https://qiita.com/futomaru/items/1f193f3b2654e81da4ae">OpenWiki ─ コードベースの Wiki を AI エージェントに書かせて保守させる</a></li>
+      <li><a href="https://zenn.dev/chot/articles/agui-between-agent-and-ui">エージェントと画面の間に AG-UI を推す理由</a></li>
     </ul>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">基盤モデルと周辺プロダクトの観測枠</h2>
+  <h2 class="topic__title"><span class="article__badge">続報</span>脆弱性を知り手元で対応する足場を固める</h2>
   <article class="article">
     <div class="article__body">
-      <p>評価軸と機能が、学術やコードから生活・業務の実作業へ下りてくる動きと、各社プロダクトの小刻みな更新。関心は性能そのものより、何を測り、何を自分の基盤に載せるかに向く。</p>
+      <p>任せる範囲が広がるほど攻撃面も広がる、という軸は今週も残る。重心は、脆弱性を扱う共通の物差しを押さえることと、攻撃を実際に手を動かして理解することに置かれた。CVE 件数は2026年に年間10万件を超える見込みで、人手で追う限界も明言されている。</p>
       <ul>
-        <li>Anthropic は Claude Sheets / Whiteboards / Data を追加し、表計算・ボード・データ分析を Claude 内で完結させる。メモリは「Dreaming」で整理され、高性能モデルほどメモリで伸び、記録する対象はモデルに選ばせた方がよいと示された。</li>
-        <li>AWS のローカルエミュレーターは人間のエンジニアがコードに関与せず、数百の AI エージェント群が週末で構築した。4つのゲートを通った修正だけをマージする体制で、AI 自律開発の実例になっている。</li>
-        <li>組織の Claude Code 利用は OpenTelemetry で自動収集でき（user.email・cost_usd 付き）、Claude Code を会議に参加させる・Suno の Visuals で曲に動画を付ける、と周辺も動く。</li>
+        <li>脆弱性には共通の名前と物差しがある。識別の CVE、分類の CWE、深刻度の CVSS、悪用報告の KEV の4つを押さえ、情報収集→リスク分析→評価→対応の流れで進める。CVSS は参考値にとどめ、自組織でそのライブラリ・機能を本当に使っているかを前提に評価する。KEV 掲載分は対応必須と見る。</li>
+        <li>攻撃は作って試すと理解が深まる。意図的に脆弱性を仕込んだ教育用アプリと、35種の攻撃手法を攻撃・解析・対策の流れで解説する本が公開された。古典的な脆弱性に加え、プロンプトインジェクションや課金枯渇攻撃、AI による CAPTCHA 突破といった生成 AI 絡みの題材も含む。</li>
       </ul>
       <p class="article__pick-label">全文を読む価値がある記事</p>
       <ul>
-        <li><a href="https://gigazine.net/news/20261113-aws-emulator/">無料でAWSをローカル環境で再現できるAmazon公式エミュレーターが登場</a>：仕様（API model）と参照実装（実クラウド）が揃う土俵で、テスト生成→検証→修正を AI エージェント群に閉じさせた構成が、ISUCON の座組論と地続きで読める。</li>
+        <li><a href="https://zenn.dev/babyjob/articles/mackey0225-library-vulnerability-first-steps">「使っているライブラリで脆弱性あるみたいなんだけどどうする」から始める脆弱性対応</a>：CVE・CWE・CVSS・KEV の役割と、リスクマネジメントとしての対応フローを、情報収集源や判断の勘所つきで一通りたどれる実務の最初の一歩。</li>
       </ul>
     </div>
     <ul class="article__sources">
-      <li><a href="https://gigazine.net/news/20261111-claude-sheets-whiteboards-data/">Claude内で表計算アプリをそのまま実行できる「Claude Sheets」が登場、「Claude Whiteboards」と「Claude Data」も</a></li>
-      <li><a href="https://gigazine.net/news/20261109-ai-dreaming-agent-memory/">Claudeの記憶(メモリ)は夢見るDreaming機能で強化されており間違った記憶を修正することも可能</a></li>
-      <li><a href="https://gigazine.net/news/20261113-aws-emulator/">無料でAWSをローカル環境で再現できるAmazon公式エミュレーターが登場</a></li>
-      <li><a href="https://gigazine.net/news/20261119-suno-visuals/">AI音楽生成サービスの「Suno」がAI音楽用のPVを作成できる「Visuals」を発表</a></li>
-      <li><a href="https://qiita.com/MasaoSasaki/items/056fdca93221d9a57b4a">Claude Codeを会議に参加させる</a></li>
-      <li><a href="https://zenn.dev/gemcook/articles/claude-code-otel-cloudflare">OpenTelemetry×Cloudflareで組織のClaude Code利用ログを収集する</a></li>
+      <li><a href="https://zenn.dev/babyjob/articles/mackey0225-library-vulnerability-first-steps">「使っているライブラリで脆弱性あるみたいなんだけどどうする」から始める脆弱性対応</a></li>
+      <li><a href="https://qiita.com/tamura__246/items/2b402f8e4f9d6e16ac7a">脆弱性だらけのWebアプリをつくって、35種類の攻撃手法の解説本を書いた話</a></li>
     </ul>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">その他 ― 設計・デザイン・手を動かす周縁</h2>
+  <h2 class="topic__title">AI に文章を書かせる仕組みが執筆意図と lint に寄る</h2>
   <article class="article">
     <div class="article__body">
-      <p>AI の外側の設計・デザイン論と、手を動かす小ネタ。関心の雑食さが出る枠である。</p>
+      <p>AI に文章を書かせる話が今週まとまって流れ込んだ。共通するのは、丸投げでは「AI っぽさ」と中身の空白が残るので、良い文章の基準を外側の仕組みに落として守らせる、という発想だ。これはコードのハーネス論と同じ構図で、確率的な生成を決定論的な検査とレビューで縛る方向に寄っている。</p>
       <ul>
-        <li>デザインも「ハーネス」になる。制約・情報・評価・修正の4層で AI の出力を自社基準に収束させ、人は判断と一次情報の取得に時間を移す。生産性を「速くやる」でなく「やらなかったことをやる＝提供価値の増幅」と捉える視点も並ぶ。</li>
-        <li>設計の定番の学び直し。最適化プロダクトの待ち時間 UX、DDD+CQRS+イベント駆動、クリーンアーキテクチャでの小さな API。AI に任せる前に境目の設計を人が決める、という線と地続きである。</li>
-        <li>手元の道具。oxlint で lint を50倍速くし PostToolUse を軽くする、Slack が Markdown の表やコードブロックに対応、自己ホスト推論の KV キャッシュを ElastiCache で共有し TTFT を43%短縮する。</li>
+        <li>一文ごとに執筆意図と役割を記録させる。tsuzuri は要件定義から一文ずつの執筆、自己レビュー、別 AI の通読まで段階を踏み、各文に役割・接続・重要度を付ける。閲覧アプリで意図を確認し、コメントで修正を頼める。材料にない事実や意味を変える案は自動反映せず理由だけ返す。</li>
+        <li>ルール・lint・サブエージェントのレビューで基準を育てる。36個の作文ルールを書き、Markdown を検査する lint を hook で毎回走らせ、経緯を知らない2人のレビュアーに読ませる。人からの指摘はログに貯め、承認したものだけを自分専用の基準へ足す。文章を任せると作業は減るどころか「良い文章を定義する」作業が増えた、という実感が率直だ。</li>
+        <li>工程ごとに AI の効き方は違う。雑誌連載の執筆では、企画・調査・構成という前半8割はまだ人が担い、箇条書きを文章にする執筆と校正でよく効いた。一度に7000字を生成すると外れやすく、節単位で渡すと良い、という手触りも共有された。</li>
       </ul>
       <p class="article__pick-label">全文を読む価値がある記事</p>
       <ul>
-        <li><a href="https://zenn.dev/rimo/articles/12d6a7b1c58fcd">ESLint から oxlint へ。lint が 50 倍速くなるまでの移行の記録</a>：「全部 ON ＋ 暫定 off の一覧」で移行を一覧の行移動にし、失うルールを115本中3本まで絞った、lint 移行の手順が丸ごと使える実務記録。</li>
+        <li><a href="https://qiita.com/4mdy/items/9f62693198832a703fb8">AIの書く文章が嫌いな私はこうやってAIに文章を書かせています</a>：AI っぽさを「書き方の癖」と「中身の空白」に分け、ルール・lint・2人のレビュアー・指摘からの基準育成という4つの仕組みに落とした、文章ハーネスの作り方が具体的に読める。</li>
+        <li><a href="https://qiita.com/inoyu-qiita/items/c073f8b67716610c738e">Xでバズっている、AIに一文ごとの執筆意図を書かせる文章生成・校正スキル「tsuzuri」を普通の文章生成と比べてみた</a>：同じメモから普通の生成と tsuzuri で書き比べ、書き出し・語り手・未測定と実績なしの区別など、出力がどう変わるかを一例ずつ具体的に対照している。</li>
       </ul>
     </div>
     <ul class="article__sources">
-      <li><a href="https://goodpatch.com/blog/2026-11-ai-ui-webinar">【AI × UIデザイン】AI前提のUI/UXデザイン基盤の作り方（ウェビナーレポート）</a></li>
-      <li><a href="https://zenn.dev/mediaforce/articles/b7075a9e04e871">AI時代の生産性を考える</a></li>
-      <li><a href="https://zenn.dev/ctenopoma/books/optimization_ux">最適化プロダクトにおけるUX</a></li>
-      <li><a href="https://qiita.com/ditchcrimson/items/ce71bf981e5cdd0bd8f5">DDD・CQRS・イベント駆動を組み合わせたバックエンドアーキテクチャ設計</a></li>
-      <li><a href="https://qiita.com/keikeigo/items/937f993ba3bdafa4184c">種族値合計600以上のポケモンを返すAPIをクリーンアーキテクチャで作成した</a></li>
-      <li><a href="https://zenn.dev/lnest_knowledge/articles/ed5977bd7b6c1f">SlackでMarkdown記法が使えるようになっていた</a></li>
-      <li><a href="https://zenn.dev/aws_japan/articles/elasticache-distributed-kv-cache-bench">新機能、ElastiCache の distributed KV caching を GPU 2 台の vLLM で試す</a></li>
+      <li><a href="https://qiita.com/4mdy/items/9f62693198832a703fb8">AIの書く文章が嫌いな私はこうやってAIに文章を書かせています</a></li>
+      <li><a href="https://qiita.com/inoyu-qiita/items/c073f8b67716610c738e">AIに一文ごとの執筆意図を書かせる文章生成・校正スキル「tsuzuri」を普通の文章生成と比べてみた</a></li>
+      <li><a href="https://gigazine.net/news/20261212-tsuzuri/">日本語の文章をAIコーディングエージェントに執筆意図と文機能つきで一文ずつ執筆・レビューさせるスキルと閲覧アプリ「tsuzuri」</a></li>
+      <li><a href="https://zenn.dev/levtech/articles/how-to-write-zenn-at-2026-11">生成AIを使ってちゃんとテックブログを書く</a></li>
+    </ul>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">その他 ― 認定試験・文字起こし・時間管理・PC 整備</h2>
+  <article class="article">
+    <div class="article__body">
+      <p>中心の関心からは外れるが、手を動かす周縁の雑食さが出る枠。</p>
+      <ul>
+        <li>Claude の認定試験 CCDV-P は、名称こそ Developer だが、運用設計・コスト/レイテンシのトレードオフ・インシデント対応といった汎用的なエンジニアリング力を問う。暗記より地力、というのが受験者の所感である。</li>
+        <li>DeNA は「うん」「ええ」などの相づちを正しく拾う日本語 ASR モデルを無償公開した。相づちのエラー率をベースの54.8%から17.3%へ下げている。</li>
+        <li>時間管理では、デイリープランナー Sunsama の「計画と実績を突き合わせ、非現実的な計画を仕組みで防ぐ」思想が紹介された。データを外に出したくない筆者は同じ発想を localStorage 限定の自作ツールにバイブコードしている。Windows の不要機能を削って別 PC へ繰り返し適用する WinUtil の紹介もある。</li>
+      </ul>
+    </div>
+    <ul class="article__sources">
+      <li><a href="https://qiita.com/tomokoro/items/bc9173741761a42fd1c3">【合格体験記】Claude Certified Developer – Professional（CCDV-P）</a></li>
+      <li><a href="https://gigazine.net/news/20261130-dena-ai-asr/">日本語の「うん」「ええ」などの相づちも正しく文字起こしできるAIをDeNAが無償公開</a></li>
+      <li><a href="https://qiita.com/Flisan/items/7a15b9e2ebc0b9a8e7fa">Sunsama という時間管理の考え方（と、仕事道具をバイブコードする）って素敵</a></li>
+      <li><a href="https://gigazine.net/news/20261207-winutil/">Windowsの余計な機能を選んで削除できる「WinUtil」</a></li>
     </ul>
   </article>
 </section>
