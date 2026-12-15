@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>フロントエンドニュース — 2026年12月8日 | Ecce Fomo</title>
+<title>フロントエンドニュース — 2026年12月15日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="フロントエンドニュース — 2026年12月8日">
+<meta property="og:title" content="フロントエンドニュース — 2026年12月15日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">フロントエンドニュース</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月8日（火）</span>
+        <span>2026年12月15日（火）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,10 +33,35 @@
   <h2 class="topic__title">セキュリティ</h2>
 
   <article class="article">
-    <h3 class="article__headline">Next.js が12月15日にセキュリティ修正を予定、高深刻度8件を予告</h3>
+    <h3 class="article__headline">Node.js の12月定例修正が高深刻度4件を含む17件に対応</h3>
     <div class="article__body">
-      <p>Vercel は 12 月 1 日、Next.js のセキュリティ修正を <strong>12 月 15 日（火）</strong>に公開すると予告した。対象は Next.js 本体の高深刻度 8 件・中 1 件・低 1 件に、Vercel の Next.js 連携の中 1 件を加えた計 11 件。影響範囲と対象バージョン、更新手順は修正の公開と同時に出すとしている。</p>
-      <p>パッチは <strong>16.5.x 系にのみ</strong>載る。古い系列を使うチームは先に 16.5 へ上げる必要があるため、通常 1 週間の事前通知を今回は 2 週間に延ばした。公開後は速やかに更新するよう促している。</p>
+      <p>12 月 9 日、Node.js が <strong>26.x・24.x・22.x</strong> の 3 系列で定例のセキュリティ修正を公開した。対象は全 17 件で、うち高深刻度が 4 件、残りは中 12 件・低 1 件。修正版は各系列の v26.15.0 / v24.24.0 / v22.24.0 で、llhttp・OpenSSL・undici・zstd の更新も含む。</p>
+      <p>最も重いのは HTTP/2 の解放後利用で、認証なしの遠隔クライアントが <code>stream.respondWithFD()</code> 利用中のサーバーに <code>RST_STREAM</code> を送るだけでクラッシュさせられる。既知の悪用はまだ報告されていないが、全系列が影響を受けるため速やかな更新が要る。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CVE</th><th>概要</th><th>影響系列</th></tr></thead>
+          <tbody>
+            <tr><td>CVE-2026-143941</td><td>HTTP/2 の解放後利用による遠隔クラッシュ</td><td>全系列</td></tr>
+            <tr><td>CVE-2026-143942</td><td>TLS 再ネゴシエーションで未承認証明書が authorized 扱い</td><td>全系列</td></tr>
+            <tr><td>CVE-2026-143943</td><td>IPv6 ホスト名検証の回避でなりすまし可能</td><td>全系列</td></tr>
+            <tr><td>CVE-2026-143948</td><td>暗号化 PEM 公開鍵でイベントループが停止</td><td>全系列</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <details class="article__sources">
+      <summary>出典（2）</summary>
+      <ul>
+        <li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">December 2026 Security Releases — nodejs.org（2026-12-09）</a></li>
+        <li><a href="https://patchstack.com/articles/nodejs-december-2026-security-release/">Node.js December 2026 Security Release: 17 Vulnerabilities Fixed — patchstack.com</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline"><span class="article__badge">続報</span>Next.js の12月セキュリティ修正が本日15日に公開予定</h3>
+    <div class="article__body">
+      <p>Next.js は 12 月のセキュリティ修正を <strong>12 月 15 日（火）</strong>に公開するとしている。パッチは <strong>16.5.x 系にのみ</strong>載るため、古い系列を使うチームは先に 16.5 へ上げておく必要がある。影響範囲・対象バージョン・更新手順は修正の公開と同時に示される予定で、公開後は速やかな更新が促されている。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -51,72 +76,54 @@
   <h2 class="topic__title">フレームワーク・ランタイム</h2>
 
   <article class="article">
-    <h3 class="article__headline">Next.js 16.5 で Turbopack のコールドビルドが約4倍速に</h3>
+    <h3 class="article__headline">Next.js が公開前に性能退行を自動検知する仕組みを導入</h3>
     <div class="article__body">
-      <p>12 月 2 日公開の <strong>Next.js 16.5</strong> は、Turbopack のビルド性能を大きく改善した。Vercel 社内のダッシュボードを 30 コア機でビルドした計測で、コールド時のコンパイルは 16.4.6 比で約 <strong>4.2 倍</strong>速くなり、ピークメモリは 38% 減った。多数のサーバを新規チェックアウトから並行で動かすエージェント用途を想定している。</p>
+      <p>12 月 10 日、Vercel は Next.js の各リリースを安全に保つための検証の取り組みを公開した。背景には、AI を使った監査でセキュリティ勧告が年々急増し、リリース速度も上がって退行を人手では追いきれなくなった事情がある。</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>項目（コールド時）</th><th>16.4.6</th><th>16.5.0</th></tr></thead>
+          <thead><tr><th>年</th><th>公開されたセキュリティ勧告</th></tr></thead>
           <tbody>
-            <tr><td>コンパイル</td><td>183 秒</td><td>44 秒</td></tr>
-            <tr><td>本番ビルド全体</td><td>325 秒</td><td>159 秒</td></tr>
-            <tr><td>ピークメモリ</td><td>24.1 GB</td><td>15.0 GB</td></tr>
-            <tr><td>ディスクキャッシュ</td><td>2.96 GB</td><td>2.56 GB</td></tr>
+            <tr><td>2024</td><td>6 件</td></tr>
+            <tr><td>2025</td><td>14 件</td></tr>
+            <tr><td>2026</td><td>51 件超</td></tr>
           </tbody>
         </table>
       </div>
-      <p>ほかに、<code>'use cache: remote'</code> のキャッシュをデプロイをまたいで再利用する仕組み、<code>next build --analyze</code> でビルド中にバンドルレポートを出す機能、Turbopack の不要キャッシュ自動削除の既定化が入った。</p>
+      <p>新たに作った <strong>Release Safety Net</strong> は、48 個の実アプリ（合計約 1,800 万行）を毎日ビルドして前回と比較し、退行をリリース前に止める。性能が落ちると社内の Maintainer Agent が原因の PR を特定して担当者に Slack で通知する。16.5 までの 1 か月で、3 件の退行を公開前に止めたという。</p>
+      <p>さらに、実アプリ単位でコーディングエージェントの成否を測る評価も導入した。1 回で全チェックを通す pass@1 で測ると、フロンティアモデルでも <strong>8〜42%</strong> にとどまる。生成物のビルドはほぼ通るが、レイアウトのずれや遅い遷移、古いキャッシュといったブラウザ上の問題で落ちる。残った伸びしろを埋める方針だとしている。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://nextjs.org/blog/next-16-5">Next.js 16.5 — nextjs.org（2026-12-02）</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Next.js が route.go で Go のルートハンドラを実験導入</h3>
-    <div class="article__body">
-      <p>Next.js 16.5 は、ネイティブ言語のルートハンドラを実験的に導入した。第一弾は Go で、App Router 内に <code>route.go</code> を TypeScript のルートと並べて置くと、Turbopack がそれをネイティブの実行ファイルにコンパイルし、そのパスで配信する。アプリの残りは TypeScript のままでよい。</p>
-      <p>使うには Go 1.24 以上を入れ、<code>experimental.goRoutes</code> を有効にする。開発中はハンドラを編集すると自動で再コンパイルされる。公開ポートを Go の前段サーバで受ける実験と合わせ、Next.js を段階的に Go へ寄せる動きが続いている。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://nextjs.org/blog/next-16-5">Next.js 16.5（Go Route Handlers）— nextjs.org（2026-12-02）</a></li>
+        <li><a href="https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release">How Next.js makes your apps safer, faster, and better with every release — nextjs.org（2026-12-10）</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">ライブラリ・エコシステム</h2>
+  <h2 class="topic__title">ウェブプラットフォーム</h2>
 
   <article class="article">
-    <h3 class="article__headline">Solid 2.0 の安定版対応が広がり、Astro が統合を更新</h3>
+    <h3 class="article__headline">CSS の random() が主要3エンジンすべてで使えるようになる</h3>
     <div class="article__body">
-      <p>非同期をリアクティブの中核に組み込んだ <strong>Solid 2.0</strong> が安定版に達したのを受け、エコシステム側の対応が進んでいる。12 月 1 日には Astro の <code>@astrojs/solid-js</code> が <strong>8.0.0</strong> になり、<code>solid-js</code> 2.x を必須にした。アイランドは Solid 2.0 の非同期ストリーミングで描画され、エラーバウンダリが同期・非同期の両方を捕まえる。</p>
-      <p>実験的なサーバーコンポーネントとサーバー関数も加わった。Solid 1.x のプロジェクトは <code>@astrojs/solid-js</code> 7 に留める必要がある。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（2）</summary>
-      <ul>
-        <li><a href="https://alternativeto.net/news/2026/11/solid-2-0-reaches-stable-after-five-years-rebuilding-async-into-its-reactive-core/">Solid 2.0 reaches stable — alternativeto.net</a></li>
-        <li><a href="https://releasebot.io/updates/withastro">Astro updates（@astrojs/solid-js 8.0.0, 2026-12-01）— releasebot.io</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">Svelte 5.60.2 と SvelteKit 3.5.0 が公開</h3>
-    <div class="article__body">
-      <p>Svelte 周辺でも定期更新が続いた。12 月 4 日に <strong>Svelte 5.60.2</strong> が、合わせて <strong>SvelteKit 3.5.0</strong> が公開された。いずれも土台を整える小さな更新が中心である。Vite DevTools と連携する vite-devtools-svelte は Svelte 本体の organization に移され、1.0 に向けた整備が進んでいる。</p>
+      <p>11 月は Chrome 157・158 と Firefox 160・161 が安定版に達し、CSS 機能がまとめて Baseline の Newly available に入った。<strong>CSS の random() 関数</strong>は Firefox 161 の対応で主要 3 エンジンがそろい、乱数を CSS だけで扱えるようになった。</p>
+      <p>ほかに、メディアの再生状態を表す擬似クラス群（<code>:playing</code>・<code>:paused</code> など）が Chrome 158 の対応で Baseline に到達した。すべてのカスタムハイライトに一括で基底スタイルを当てる <code>::highlight(*)</code> や、下線の位置をずらす <code>text-decoration-inset</code> も Chrome 157 で加わった。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>機能</th><th>対応ブラウザ</th><th>概要</th></tr></thead>
+          <tbody>
+            <tr><td><code>random()</code></td><td>Firefox 161（3 エンジン完備）</td><td>CSS だけで乱数を扱う</td></tr>
+            <tr><td>メディア擬似クラス</td><td>Chrome 158</td><td><code>:playing</code> など再生状態に応じた指定</td></tr>
+            <tr><td>CSS Typed OM 数値関数</td><td>Firefox 161</td><td><code>CSS.px()</code> などの数値ファクトリ</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://releasebot.io/updates/sveltejs/svelte">Svelte updates — releasebot.io</a></li>
+        <li><a href="https://web.dev/blog/web-platform-11-2026">New to the web platform in November — web.dev（2026-11）</a></li>
       </ul>
     </details>
   </article>
