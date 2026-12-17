@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>プロダクトウォッチ — 2026年12月10日 | Ecce Fomo</title>
+<title>プロダクトウォッチ — 2026年12月17日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="プロダクトウォッチ — 2026年12月10日">
+<meta property="og:title" content="プロダクトウォッチ — 2026年12月17日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">プロダクトウォッチ</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月10日（木）</span>
+        <span>2026年12月17日（木）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,57 +33,57 @@
   <h2 class="topic__title">Claude Code</h2>
 
   <article class="article">
-    <h3 class="article__headline">サンドボックス実行が保存済みの認証情報を既定で読まなくなった</h3>
+    <h3 class="article__headline">並列サブエージェントの既定上限が 20 から 64 に上がった</h3>
     <div class="article__body">
-      <p>2.1.341 で、サンドボックス内で動かすコマンドが<strong>保存済みの SSH 鍵やクラウドのログイン情報を既定で読まなくなった</strong>。隔離された実行環境から認証情報が外に漏れるのを防ぐための変更だ。</p>
-      <p>従来どおり読ませたい場合は <code>sandbox.filesystem.allowRead</code> で個別に許可するか、<code>sandbox.credentials.preset</code> を設定する。</p>
+      <p>2.1.349 で、同時に動かせるサブエージェントの既定上限が <strong>20 から 64 に引き上げられた</strong>（メモリ 4GB 以下では 32）。複数のエージェントを並行して走らせるワークフローで、同時実行数の頭打ちが緩む。</p>
+      <p>上限は <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> で変更できる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.341：サンドボックス実行が保存済みの SSH・クラウドログインを既定で読まないよう変更）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.349：並列サブエージェントの既定上限を 20→64 に引き上げ・4GB 以下では 32・CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS で変更可）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">auto モードの審査範囲が広がり、判断できないときは拒否せず確認するようになった</h3>
+    <h3 class="article__headline">設定ディレクトリを移すと ~/.claude の指示を読まなくなった</h3>
     <div class="article__body">
-      <p>auto モードは、ツール呼び出しを自動チェックが審査する実行モードだ。2.1.336 で<strong>審査対象の Bash・PowerShell コマンドが増えた</strong>。さらに 2.1.337 と 2.1.339 では、安全性チェックを実行できないときに作業を拒否するのではなく、<strong>ユーザーに確認を求める</strong>よう改まった。チェック不能で手が止まる場面が減る。</p>
-      <p>ただし <code>claude -p</code> や SDK 実行では、チェックできない操作はエラーで止まる。<code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1</code> で従来の挙動に戻せる。</p>
+      <p>2.1.348 で、<code>CLAUDE_CONFIG_DIR</code> を設定すると <strong>~/.claude 配下の指示ファイルを読み込まなくなった</strong>（破壊的変更）。設定ディレクトリを分けている場合は挙動が変わる。</p>
+      <p>従来どおり読ませたいときは、プロジェクトの <code>CLAUDE.md</code> に <code>@~/.claude/CLAUDE.md</code> を書き足す。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.336：auto モードが審査する Bash・PowerShell コマンドを拡大／2.1.337・2.1.339：安全性チェック不能時に拒否でなく確認する／claude -p・SDK ではエラーで停止）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.348：CLAUDE_CONFIG_DIR 設定時に ~/.claude の指示を読み込まない破壊的変更・CLAUDE.md に @~/.claude/CLAUDE.md を追記で復帰）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">git アドレスからプラグインを入れられ、スキルをバックグラウンドで動かせるようになった</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>auto モードで止まった操作をその場で許可できるようになった</h3>
     <div class="article__body">
-      <p>2.1.337 で、ターミナルから <code>/plugin install &lt;git アドレス&gt;</code> が使えるようになった。<strong>マーケットプレースを介さず、git リポジトリから直接プラグインを導入</strong>できる。</p>
-      <p>あわせて Desktop・クラウド・Remote Control のセッションで、<strong>スキルをバックグラウンド実行</strong>する「Run in background」が加わった。時間のかかるスキルを走らせたまま、別の作業を続けられる。</p>
+      <p>2.1.347 で、auto モードがブロックした操作を、<strong>止まった場面からそのまま許可できる</strong>ようになった。ターミナルのコマンドなら <code>ctrl+x y</code> で常に許可、<code>ctrl+x o</code> で一度だけ許可する。</p>
+      <p>あわせて 2.1.349 では、<code>git status</code> や <code>git diff</code> などの読み取り系コマンドも実行前に確認を求めるようになった（信頼済みフォルダで auto モードを使う場合は除く）。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.337：/plugin install &lt;git アドレス&gt; をターミナルに追加・スキルの「Run in background」を Desktop／クラウド／Remote Control に追加）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.347：auto モードがブロックした操作を ctrl+x y で常時許可・ctrl+x o で一度許可／2.1.349：git status・diff・log など読み取り系も実行前に確認、信頼済みフォルダの auto モードは除く）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">大きなファイル編集でのメモリ肥大や最大10分のハングを修正した</h3>
+    <h3 class="article__headline">/code-review が重大バグ中心になり、細かな指摘は既定で隠れた</h3>
     <div class="article__body">
-      <p>2.1.341 は信頼性に関わる修正を多く含む。<strong>大きなファイルを編集するとメモリが 1GB 以上増えていく</strong>問題や、画像を多く含む会話で compaction が失敗する問題を直した。</p>
-      <p>また、npm や git が応答しないときに <code>claude doctor</code>・<code>claude update</code>・<code>/status</code>・プラグイン導入が<strong>最大 10 分ハング</strong>していたのも解消した。</p>
+      <p>2.1.348 で、<code>/code-review</code> が<strong>見逃されたバグに焦点を絞る</strong>ようになった。細かな指摘（nit）は既定で表示されなくなり、レビュー結果のノイズが減る。</p>
+      <p>細かな指摘も見たいときは <code>--include-nits</code> を付ける。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.341：大きなファイル編集時のメモリ肥大・多数の画像での compaction 失敗・npm/git 無応答時の最大10分ハングを修正）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.348：/code-review が見逃しバグ中心になり nit を既定で非表示・--include-nits で表示）</a></li>
       </ul>
     </details>
   </article>
@@ -93,15 +93,29 @@
   <h2 class="topic__title">Codex CLI</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>ターミナルから Codex Cloud を直接動かせるようになった</h3>
+    <h3 class="article__headline">新規チャットの既定モデルが GPT-6.3 Astra になった</h3>
     <div class="article__body">
-      <p>OpenAI の Codex CLI が <strong>0.174.0</strong>（12月4日）と <strong>0.175.0</strong>（12月9日）を出した。目玉は、手元のターミナルから<strong>クラウド実行を直に扱えるようになった</strong>ことだ。</p>
-      <p>0.174.0 では <code>codex --cloud</code> でクラウドのチャットを開始でき、<code>Agent Command Center</code> がローカルとクラウドのタスクを一覧で並べる。0.175.0 では <code>codex exec --cloud</code> が加わり、スクリプトからクラウドのタスクを回して結果を JSON で受け取れる。一方、旧来の <code>codex cloud</code> と <code>codex apply</code> は削除された。</p>
+      <p>OpenAI の Codex CLI が 0.177.3（12月11日）と 0.178.0（12月15日）で、<strong>新規チャットの既定モデルを GPT-6.3 Astra に切り替えた</strong>。対象アカウントでモデルを指定しないチャットはこのモデルを使う。</p>
+      <p>GPT-6.3 Astra は Amazon Bedrock と Google Vertex AI でも使えるようになった。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.174.0・2026/12/04：codex --cloud でクラウドチャット開始・Agent Command Center でローカルとクラウドのタスクを一覧／0.175.0・2026/12/09：codex exec --cloud をスクリプトから実行し JSON で受信・旧 codex cloud／codex apply を削除）</a></li>
+        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.177.3・2026/12/11：GPT-6.3 Astra を既定モデルに・Bedrock／Vertex AI で利用可／0.178.0・2026/12/15：モデル未指定の新規チャットは GPT-6.3 Astra）</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">利用額が /status に出て、上限接近で警告するようになった</h3>
+    <div class="article__body">
+      <p>0.178.0 で、<code>/status</code> が<strong>当月の利用額を表示</strong>するようになった。上限の 70% と 85% に達すると警告が出るので、使いすぎに気づきやすい。</p>
+      <p>あわせて会話を保持する Persistent モードを <code>/persistent</code> で切り替えられるようになり、チャットを切り替え・再開・分岐しても各チャットの権限と作業フォルダが保たれるよう直された。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.178.0・2026/12/15：/status に当月利用額を表示し 70%・85% で警告・/persistent で Persistent モードを切り替え・チャット切替／再開／分岐で権限と作業フォルダを維持）</a></li>
       </ul>
     </details>
   </article>
@@ -111,34 +125,16 @@
   <h2 class="topic__title">Devin</h2>
 
   <article class="article">
-    <h3 class="article__headline">Devin が AWS Transform に組み込まれ、レガシー移行を担うようになった</h3>
+    <h3 class="article__headline">Devin のレッドチーム検査が任意リポジトリと AI エージェントに広がった</h3>
     <div class="article__body">
-      <p>Cognition が、AI ソフトウェアエンジニア <strong>Devin を AWS Transform に組み込んだ</strong>（12月2日発表）。AWS Transform は企業の古いアプリを新しい基盤へ移すためのサービスで、Devin が移行後のコードを<strong>本番まで仕上げる役割</strong>を受け持つ。</p>
-      <p>連携は Bedrock AgentCore 上のオーケストレーターを通して動き、Devin は変更をプルリクエストとして出す。各 PR はテスト結果や根拠を添えた AWS Transform のレビュー課題として提示される。導入は AWS Marketplace 経由で、支出を対象の AWS コミットメントに充当できる。公開された事例は現状 Mercedes-Benz のみ（同社報告）。</p>
+      <p>Cognition の Devin が、12月14日・15日の更新で<strong>セキュリティ検査の対象を大きく広げた</strong>。レッドチームスキャンを<strong>任意の git リポジトリに対して実行</strong>でき、検査対象に <strong>LLM エージェントや webhook エンドポイント</strong>も加わった。AI エージェント自体を攻撃者視点で点検する用途を押し出している。</p>
+      <p>スキャンは、サインインに一度きりのコードやログインリンクが要る場面でいったん停止して入力を待てるようになり、認証情報にセッションの秘密情報を参照できるようになった。</p>
     </div>
     <details class="article__sources">
       <summary>出典（2）</summary>
       <ul>
-        <li><a href="https://press.aboutamazon.com/aws/2026/12/cognition-launches-devin-in-aws-transform-to-help-enterprises-modernize-more-software-at-scale">Amazon Press Center: Cognition Launches Devin in AWS Transform（12月2日発表・移行後のコードを本番まで仕上げる・AWS Marketplace 経由で購入可能）</a></li>
-        <li><a href="https://startupfortune.com/cognition-puts-devin-inside-aws-transform-to-rewrite-legacy-code-for-big-companies/">Startup Fortune: Cognition puts Devin inside AWS Transform（Bedrock AgentCore 上のオーケストレーター・PR を AWS Transform のレビュー課題として提示・事例は Mercedes-Benz のみ）</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">コードレビュー拡張の脆弱性</h2>
-
-  <article class="article">
-    <h3 class="article__headline">Bito の VS Code／Cursor 拡張に、任意コマンドを実行される脆弱性が見つかった</h3>
-    <div class="article__body">
-      <p>Akamai が12月3日、AI コードレビュー拡張 <strong>Bito</strong>（VS Code・Cursor 向け、約95万インストール）に深刻な脆弱性を公開した。拡張のバージョン 1.6.8 と 1.7.0 が<strong>認証のないローカル HTTP サーバーを立てており</strong>、しかも <code>Access-Control-Allow-Origin</code> が <code>*</code> になっている。</p>
-      <p>このため、開いている Web ページやスクリプトがそのサーバーに到達し、<strong>開発者の権限でファイルの読み書きやコマンド実行ができてしまう</strong>。Akamai は修正版が出るまで拡張の無効化・アンインストールを勧めている。12月4日に 1.7.1 が出たとの情報はあるが、これが修正版だという確認は取れていない。使っている場合は一度止めて確認した方がよい。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://www.akamai.com/blog/security-research/akamai-bito-flaw-950k-installs-command-execution">Akamai: Bito Flaw Exposes 950K Installs to Command Execution（12月3日公開・バージョン 1.6.8／1.7.0・認証なしの localhost HTTP サーバー・ACAO が * ・任意ファイル操作とコマンド実行が可能）</a></li>
+        <li><a href="https://docs.devin.ai/release-notes/overview">Devin Release Notes（2026/12/15：レッドチームスキャンが LLM エージェントと webhook エンドポイントを対象に追加）</a></li>
+        <li><a href="https://docs.devin.ai/release-notes/overview">Devin Release Notes（2026/12/14：レッドチームスキャンを任意の git リポジトリで実行・一度きりのコードやサインインリンクで一時停止・認証情報にセッション秘密情報を参照可）</a></li>
       </ul>
     </details>
   </article>
