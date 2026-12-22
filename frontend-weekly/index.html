@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>フロントエンドニュース — 2026年12月15日 | Ecce Fomo</title>
+<title>フロントエンドニュース — 2026年12月22日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="フロントエンドニュース — 2026年12月15日">
+<meta property="og:title" content="フロントエンドニュース — 2026年12月22日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">フロントエンドニュース</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月15日（火）</span>
+        <span>2026年12月22日（火）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,18 +33,19 @@
   <h2 class="topic__title">セキュリティ</h2>
 
   <article class="article">
-    <h3 class="article__headline">Node.js の12月定例修正が高深刻度4件を含む17件に対応</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>Next.js の12月セキュリティ修正が高深刻度5件を含む8件に対応</h3>
     <div class="article__body">
-      <p>12 月 9 日、Node.js が <strong>26.x・24.x・22.x</strong> の 3 系列で定例のセキュリティ修正を公開した。対象は全 17 件で、うち高深刻度が 4 件、残りは中 12 件・低 1 件。修正版は各系列の v26.15.0 / v24.24.0 / v22.24.0 で、llhttp・OpenSSL・undici・zstd の更新も含む。</p>
-      <p>最も重いのは HTTP/2 の解放後利用で、認証なしの遠隔クライアントが <code>stream.respondWithFD()</code> 利用中のサーバーに <code>RST_STREAM</code> を送るだけでクラッシュさせられる。既知の悪用はまだ報告されていないが、全系列が影響を受けるため速やかな更新が要る。</p>
+      <p>12 月 15 日、Next.js が 12 月のセキュリティ修正を公開した。対象は<strong>高深刻度 5 件・中深刻度 3 件の計 8 件</strong>で、修正版は v16.5.2（Active LTS）と v15.5.31（Maintenance LTS）。該当する依存を速やかに更新するよう促している。</p>
+      <p>今回から <strong>Proxy（ミドルウェア）のバイパスは脆弱性として扱わず</strong>、通常のバグとして修正する方針に変えた。Proxy は認可の境界ではなく、認可は Server Components や Route Handler などデータに近い層で行うべきだという考えによる。事前告知で数えていた 2 件はこの方針変更でバグに再分類され、今回のリリースから外れた。</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>CVE</th><th>概要</th><th>影響系列</th></tr></thead>
+          <thead><tr><th>主な高深刻度の修正</th><th>識別子</th></tr></thead>
           <tbody>
-            <tr><td>CVE-2026-143941</td><td>HTTP/2 の解放後利用による遠隔クラッシュ</td><td>全系列</td></tr>
-            <tr><td>CVE-2026-143942</td><td>TLS 再ネゴシエーションで未承認証明書が authorized 扱い</td><td>全系列</td></tr>
-            <tr><td>CVE-2026-143943</td><td>IPv6 ホスト名検証の回避でなりすまし可能</td><td>全系列</td></tr>
-            <tr><td>CVE-2026-143948</td><td>暗号化 PEM 公開鍵でイベントループが停止</td><td>全系列</td></tr>
+            <tr><td>Server Action のリダイレクト連鎖で認証情報が外部へ漏れる</td><td>GHSA-4f2j-f7g9-g3gf</td></tr>
+            <tr><td>不正な <code>distDir</code> 設定で Server Action の暗号鍵など非公開成果物が露出</td><td>GHSA-rq6j-fh97-5944</td></tr>
+            <tr><td>ストリーミング Route Handler への HEAD 要求で無制限にメモリを確保</td><td>GHSA-88fg-wmqf-r2vf</td></tr>
+            <tr><td>細工した TIFF 画像で Image Optimization が停止</td><td>GHSA-8887-pcm3-cj28</td></tr>
+            <tr><td>極端なアスペクト比の PNG で Image Optimization が停止</td><td>GHSA-7v27-pfr2-q832</td></tr>
           </tbody>
         </table>
       </div>
@@ -52,21 +53,8 @@
     <details class="article__sources">
       <summary>出典（2）</summary>
       <ul>
-        <li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">December 2026 Security Releases — nodejs.org（2026-12-09）</a></li>
-        <li><a href="https://patchstack.com/articles/nodejs-december-2026-security-release/">Node.js December 2026 Security Release: 17 Vulnerabilities Fixed — patchstack.com</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Next.js の12月セキュリティ修正が本日15日に公開予定</h3>
-    <div class="article__body">
-      <p>Next.js は 12 月のセキュリティ修正を <strong>12 月 15 日（火）</strong>に公開するとしている。パッチは <strong>16.5.x 系にのみ</strong>載るため、古い系列を使うチームは先に 16.5 へ上げておく必要がある。影響範囲・対象バージョン・更新手順は修正の公開と同時に示される予定で、公開後は速やかな更新が促されている。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026">Upcoming Next.js December Security Release — nextjs.org（2026-12-01）</a></li>
+        <li><a href="https://nextjs.org/blog/december-2026-security-release">December 2026 Security Release — nextjs.org（2026-12-15）</a></li>
+        <li><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026">Upcoming Next.js December Security Release — nextjs.org</a></li>
       </ul>
     </details>
   </article>
@@ -76,54 +64,44 @@
   <h2 class="topic__title">フレームワーク・ランタイム</h2>
 
   <article class="article">
-    <h3 class="article__headline">Next.js が公開前に性能退行を自動検知する仕組みを導入</h3>
+    <h3 class="article__headline">Bun 1.5 がネイティブ実行ファイル生成と型検査を標準搭載</h3>
     <div class="article__body">
-      <p>12 月 10 日、Vercel は Next.js の各リリースを安全に保つための検証の取り組みを公開した。背景には、AI を使った監査でセキュリティ勧告が年々急増し、リリース速度も上がって退行を人手では追いきれなくなった事情がある。</p>
+      <p>12 月 18 日、JavaScript ランタイムの Bun が 1.5 を公開した。<code>bun compile</code> は TypeScript や JavaScript を npm パッケージごとネイティブの実行ファイルに変換する。型検査の <code>bun check</code>、リンタの <code>bun lint</code>（1,048 ルール）、フォーマッタの <code>bun fmt</code> を同梱し、追加インストールなしで使える。</p>
+      <p><code>bun test</code> は Vitest 向けに書かれたテストもそのまま実行でき、<code>Bun.serve()</code> は HTTP/2 に対応した。圧縮・画像処理・パーサなどの C/C++ 実装の多くを Rust に置き換えて高速化している。<code>Bun.serve()</code> と <code>bun build</code> が本番向けの既定に変わるなど、破壊的変更も含む。</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>年</th><th>公開されたセキュリティ勧告</th></tr></thead>
+          <thead><tr><th>項目</th><th>改善（公式計測）</th></tr></thead>
           <tbody>
-            <tr><td>2024</td><td>6 件</td></tr>
-            <tr><td>2025</td><td>14 件</td></tr>
-            <tr><td>2026</td><td>51 件超</td></tr>
+            <tr><td>起動時間（Express サーバー）</td><td>従来比 3.5 倍速</td></tr>
+            <tr><td>メモリ使用（同）</td><td>39% 減</td></tr>
+            <tr><td>アイドル時の CPU</td><td>71〜91% 減</td></tr>
+            <tr><td>圧縮処理</td><td>gzip 約 5 倍速 / brotli 最大 30 倍速</td></tr>
           </tbody>
         </table>
       </div>
-      <p>新たに作った <strong>Release Safety Net</strong> は、48 個の実アプリ（合計約 1,800 万行）を毎日ビルドして前回と比較し、退行をリリース前に止める。性能が落ちると社内の Maintainer Agent が原因の PR を特定して担当者に Slack で通知する。16.5 までの 1 か月で、3 件の退行を公開前に止めたという。</p>
-      <p>さらに、実アプリ単位でコーディングエージェントの成否を測る評価も導入した。1 回で全チェックを通す pass@1 で測ると、フロンティアモデルでも <strong>8〜42%</strong> にとどまる。生成物のビルドはほぼ通るが、レイアウトのずれや遅い遷移、古いキャッシュといったブラウザ上の問題で落ちる。残った伸びしろを埋める方針だとしている。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://nextjs.org/blog/how-nextjs-makes-your-apps-safer-faster-and-better-with-every-release">How Next.js makes your apps safer, faster, and better with every release — nextjs.org（2026-12-10）</a></li>
+        <li><a href="https://bun.com/blog/bun-v1.5">Bun v1.5 — bun.com（2026-12-18）</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">ウェブプラットフォーム</h2>
+  <h2 class="topic__title">エコシステム・ツール</h2>
 
   <article class="article">
-    <h3 class="article__headline">CSS の random() が主要3エンジンすべてで使えるようになる</h3>
+    <h3 class="article__headline">TypeScript 7.1 が安定版になり新しいコンパイラ API を追加</h3>
     <div class="article__body">
-      <p>11 月は Chrome 157・158 と Firefox 160・161 が安定版に達し、CSS 機能がまとめて Baseline の Newly available に入った。<strong>CSS の random() 関数</strong>は Firefox 161 の対応で主要 3 エンジンがそろい、乱数を CSS だけで扱えるようになった。</p>
-      <p>ほかに、メディアの再生状態を表す擬似クラス群（<code>:playing</code>・<code>:paused</code> など）が Chrome 158 の対応で Baseline に到達した。すべてのカスタムハイライトに一括で基底スタイルを当てる <code>::highlight(*)</code> や、下線の位置をずらす <code>text-decoration-inset</code> も Chrome 157 で加わった。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>機能</th><th>対応ブラウザ</th><th>概要</th></tr></thead>
-          <tbody>
-            <tr><td><code>random()</code></td><td>Firefox 161（3 エンジン完備）</td><td>CSS だけで乱数を扱う</td></tr>
-            <tr><td>メディア擬似クラス</td><td>Chrome 158</td><td><code>:playing</code> など再生状態に応じた指定</td></tr>
-            <tr><td>CSS Typed OM 数値関数</td><td>Firefox 161</td><td><code>CSS.px()</code> などの数値ファクトリ</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p>12 月 17 日、TypeScript 7.1 が正式な安定版になった。7.0 で Go 製のコンパイラに移行済みで、7.1 はそこで欠けていた<strong>プログラム的な API</strong> を追加する。API は <code>typescript/sync</code>・<code>typescript/async</code>・<code>typescript/fs</code>・<code>typescript/ast</code> に分かれ、仮想ファイルシステムや差分更新用のスナップショットに対応する。</p>
+      <p>型検査は 4 スレッドの <code>--noEmit</code> で全ベンチマークが速くなり、最大の mui-docs は 19.1 秒から 8.77 秒へ（約 2.2 倍）。メモリ使用も 26.6〜49.2% 減った。Vue・Svelte・Astro など単一ファイル形式向けのプラグイン（content mapper）も <code>--runExternalCode</code> 付きで使えるようになった。分配条件型の判定が厳格になり、既存コードで新たな型エラーが出る場合がある点には注意が要る。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://web.dev/blog/web-platform-11-2026">New to the web platform in November — web.dev（2026-11）</a></li>
+        <li><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/">Announcing TypeScript 7.1 — devblogs.microsoft.com（2026-12-17）</a></li>
       </ul>
     </details>
   </article>
