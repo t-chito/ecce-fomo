@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>プロダクトウォッチ — 2026年12月17日 | Ecce Fomo</title>
+<title>プロダクトウォッチ — 2026年12月24日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="プロダクトウォッチ — 2026年12月17日">
+<meta property="og:title" content="プロダクトウォッチ — 2026年12月24日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">プロダクトウォッチ</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月17日（木）</span>
+        <span>2026年12月24日（木）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,57 +33,56 @@
   <h2 class="topic__title">Claude Code</h2>
 
   <article class="article">
-    <h3 class="article__headline">並列サブエージェントの既定上限が 20 から 64 に上がった</h3>
+    <h3 class="article__headline">Opus 5.6 と Sonnet 5.6 が既定になり 1M コンテキストに</h3>
     <div class="article__body">
-      <p>2.1.349 で、同時に動かせるサブエージェントの既定上限が <strong>20 から 64 に引き上げられた</strong>（メモリ 4GB 以下では 32）。複数のエージェントを並行して走らせるワークフローで、同時実行数の頭打ちが緩む。</p>
-      <p>上限は <code>CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS</code> で変更できる。</p>
+      <p>2.1.354 で、<strong>既定モデルが Opus 5.6（<code>claude-opus-5-6</code>）と Sonnet 5.6（<code>claude-sonnet-5-6</code>）に切り替わった</strong>。多くのプランとプロバイダで既定になり、どちらも <strong>1M トークンのコンテキスト</strong>を持つ。</p>
+      <p>推論の effort は 5.6 では medium 始まりになり、5.5 までの保存値は引き継がれない。従来モデルに戻すなら <code>/model claude-opus-5-5</code> を使う。Enterprise プランでは管理者が有効化するまで 5.6 はオフのまま。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.349：並列サブエージェントの既定上限を 20→64 に引き上げ・4GB 以下では 32・CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS で変更可）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.354：既定モデルを Opus 5.6・Sonnet 5.6 に・ともに 1M コンテキスト・effort は medium 始まり・/model claude-opus-5-5 で復帰・Enterprise は管理者が有効化するまでオフ）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">設定ディレクトリを移すと ~/.claude の指示を読まなくなった</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>auto モードで止まった操作をその場で拒否できるようになった</h3>
     <div class="article__body">
-      <p>2.1.348 で、<code>CLAUDE_CONFIG_DIR</code> を設定すると <strong>~/.claude 配下の指示ファイルを読み込まなくなった</strong>（破壊的変更）。設定ディレクトリを分けている場合は挙動が変わる。</p>
-      <p>従来どおり読ませたいときは、プロジェクトの <code>CLAUDE.md</code> に <code>@~/.claude/CLAUDE.md</code> を書き足す。</p>
+      <p>2.1.353 で、auto モードがブロックしたサイトやコマンドを、<strong>止まった場面からそのまま拒否できる</strong>ようになった。<code>ctrl+x d</code> で拒否する。</p>
+      <p>これまでは許可の操作（<code>ctrl+x y</code> で常に許可、<code>ctrl+x o</code> で一度だけ許可）だけだったので、流れを止めずに却下まで選べるようになった。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.348：CLAUDE_CONFIG_DIR 設定時に ~/.claude の指示を読み込まない破壊的変更・CLAUDE.md に @~/.claude/CLAUDE.md を追記で復帰）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.353：auto モードがブロックしたサイト・コマンドを ctrl+x d で拒否できる）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>auto モードで止まった操作をその場で許可できるようになった</h3>
+    <h3 class="article__headline">MCP サーバーが提供する Skill が正式提供になった</h3>
     <div class="article__body">
-      <p>2.1.347 で、auto モードがブロックした操作を、<strong>止まった場面からそのまま許可できる</strong>ようになった。ターミナルのコマンドなら <code>ctrl+x y</code> で常に許可、<code>ctrl+x o</code> で一度だけ許可する。</p>
-      <p>あわせて 2.1.349 では、<code>git status</code> や <code>git diff</code> などの読み取り系コマンドも実行前に確認を求めるようになった（信頼済みフォルダで auto モードを使う場合は除く）。</p>
+      <p>2.1.353 で、<strong>MCP サーバーが提供する Skill が正式提供（GA）になった</strong>。MCP サーバー側に定義した手順を Skill として呼び出せる。試験的な扱いではなくなったので、常用のワークフローに組み込みやすい。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.347：auto モードがブロックした操作を ctrl+x y で常時許可・ctrl+x o で一度許可／2.1.349：git status・diff・log など読み取り系も実行前に確認、信頼済みフォルダの auto モードは除く）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.353：MCP サーバー由来の Skill が GA）</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">/code-review が重大バグ中心になり、細かな指摘は既定で隠れた</h3>
+    <h3 class="article__headline">/code-review が積み重ねたブランチをまとめて見られるようになった</h3>
     <div class="article__body">
-      <p>2.1.348 で、<code>/code-review</code> が<strong>見逃されたバグに焦点を絞る</strong>ようになった。細かな指摘（nit）は既定で表示されなくなり、レビュー結果のノイズが減る。</p>
-      <p>細かな指摘も見たいときは <code>--include-nits</code> を付ける。</p>
+      <p>2.1.352 で、<code>/code-review</code> に <code>--stack</code> が加わり、<strong>積み重ねた複数のブランチを 1 回のレビューでまとめて</strong>見られるようになった。</p>
+      <p>あわせて MCP ツールの個々のパラメータ単位で許可・確認のルールを書けるようになり、ツール呼び出しの一部だけを絞り込める。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.348：/code-review が見逃しバグ中心になり nit を既定で非表示・--include-nits で表示）</a></li>
+        <li><a href="https://code.claude.com/docs/en/changelog">Claude Code Changelog（2.1.352：/code-review --stack で積み重ねブランチをまとめてレビュー・MCP ツールのパラメータ単位で許可／確認ルール）</a></li>
       </ul>
     </details>
   </article>
@@ -93,29 +92,15 @@
   <h2 class="topic__title">Codex CLI</h2>
 
   <article class="article">
-    <h3 class="article__headline">新規チャットの既定モデルが GPT-6.3 Astra になった</h3>
+    <h3 class="article__headline">workspace-write セッションで自動承認レビューが既定になった</h3>
     <div class="article__body">
-      <p>OpenAI の Codex CLI が 0.177.3（12月11日）と 0.178.0（12月15日）で、<strong>新規チャットの既定モデルを GPT-6.3 Astra に切り替えた</strong>。対象アカウントでモデルを指定しないチャットはこのモデルを使う。</p>
-      <p>GPT-6.3 Astra は Amazon Bedrock と Google Vertex AI でも使えるようになった。</p>
+      <p>OpenAI の Codex CLI が 0.180.0（12月23日）で、対象の <strong>workspace-write セッションで自動承認レビューを既定で有効</strong>にした。明示的にレビュー担当を選んだ場合や管理ポリシーはそのまま尊重される。</p>
+      <p>あわせて <code>codex exec</code> と <code>codex review</code> で推論の effort を指定できるようになり、長時間動く MCP タスクを完了まで追えるようになった。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.177.3・2026/12/11：GPT-6.3 Astra を既定モデルに・Bedrock／Vertex AI で利用可／0.178.0・2026/12/15：モデル未指定の新規チャットは GPT-6.3 Astra）</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">利用額が /status に出て、上限接近で警告するようになった</h3>
-    <div class="article__body">
-      <p>0.178.0 で、<code>/status</code> が<strong>当月の利用額を表示</strong>するようになった。上限の 70% と 85% に達すると警告が出るので、使いすぎに気づきやすい。</p>
-      <p>あわせて会話を保持する Persistent モードを <code>/persistent</code> で切り替えられるようになり、チャットを切り替え・再開・分岐しても各チャットの権限と作業フォルダが保たれるよう直された。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.178.0・2026/12/15：/status に当月利用額を表示し 70%・85% で警告・/persistent で Persistent モードを切り替え・チャット切替／再開／分岐で権限と作業フォルダを維持）</a></li>
+        <li><a href="https://learn.chatgpt.com/docs/changelog">ChatGPT &amp; Codex Changelog（0.180.0・2026/12/23：workspace-write セッションで自動承認レビューを既定化・codex exec／review で effort 指定・長時間 MCP タスクを完了まで追従）</a></li>
       </ul>
     </details>
   </article>
@@ -125,16 +110,16 @@
   <h2 class="topic__title">Devin</h2>
 
   <article class="article">
-    <h3 class="article__headline">Devin のレッドチーム検査が任意リポジトリと AI エージェントに広がった</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>レッドチーム検査が連鎖する攻撃経路を示すようになった</h3>
     <div class="article__body">
-      <p>Cognition の Devin が、12月14日・15日の更新で<strong>セキュリティ検査の対象を大きく広げた</strong>。レッドチームスキャンを<strong>任意の git リポジトリに対して実行</strong>でき、検査対象に <strong>LLM エージェントや webhook エンドポイント</strong>も加わった。AI エージェント自体を攻撃者視点で点検する用途を押し出している。</p>
-      <p>スキャンは、サインインに一度きりのコードやログインリンクが要る場面でいったん停止して入力を待てるようになり、認証情報にセッションの秘密情報を参照できるようになった。</p>
+      <p>Cognition の Devin が、この 1 週間でレッドチーム検査（Red Teaming）を深掘りした。<strong>連鎖する脆弱性を順序付きの攻撃経路として表示</strong>し、1 回の検査で最大 20 個の脅威モデルを使えるようになった。ソースコードや認証情報なしで検査を始めるときは確認を求める。</p>
+      <p>あわせて Devin Review が <strong>Azure DevOps でのレビュー依頼・削除に対応</strong>し、PR 上の指摘に返信ボタンが付いた。</p>
     </div>
     <details class="article__sources">
       <summary>出典（2）</summary>
       <ul>
-        <li><a href="https://docs.devin.ai/release-notes/overview">Devin Release Notes（2026/12/15：レッドチームスキャンが LLM エージェントと webhook エンドポイントを対象に追加）</a></li>
-        <li><a href="https://docs.devin.ai/release-notes/overview">Devin Release Notes（2026/12/14：レッドチームスキャンを任意の git リポジトリで実行・一度きりのコードやサインインリンクで一時停止・認証情報にセッション秘密情報を参照可）</a></li>
+        <li><a href="https://docs.devin.ai/release-notes/overview">Devin Release Notes（2026/12/18：連鎖する指摘を順序付きの攻撃経路で表示・ソースコードや認証情報なしの検査開始前に確認・Azure DevOps でレビュー依頼／削除に対応）</a></li>
+        <li><a href="https://docs.devin.ai/release-notes/overview">Devin Release Notes（2026/12/22：レッドチーム検査で最大 20 個の脅威モデル・Devin Review の指摘に返信ボタン）</a></li>
       </ul>
     </details>
   </article>
