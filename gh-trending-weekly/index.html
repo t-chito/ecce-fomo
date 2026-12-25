@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GitHub トレンド — 2026年12月18日 | Ecce Fomo</title>
+<title>GitHub トレンド — 2026年12月25日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="GitHub トレンド — 2026年12月18日">
+<meta property="og:title" content="GitHub トレンド — 2026年12月25日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,135 +23,45 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">GitHub トレンド</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月18日（金）</span>
+        <span>2026年12月25日（金）</span>
         <span>過去1週間</span>
       </div>
     </header>
 
     <main class="content">
       <section class="topic">
-  <h2 class="topic__title">自律で学び、働くエージェント</h2>
+  <h2 class="topic__title">エージェントに配る skill とプラグインの束</h2>
 
   <article class="article">
-    <h3 class="article__headline">Hermes が経験から skill を作って自分を更新する</h3>
+    <h3 class="article__headline">agentic-awesome-skills が3,900超の skill をまとめる</h3>
     <div class="article__body">
-      <p>Hermes は、Nous Research が出す、学習ループを組み込んだ自律エージェントである。使ううちに<strong>経験から skill を作って磨き</strong>、知識を memory に残し、過去の会話を検索し、利用者の像をセッションをまたいで育てる。端末の TUI のほか、Telegram・Discord・Slack・WhatsApp・Signal を一つの gateway でつなぐ。cron で無人のタスクを回し、並行作業には隔離した subagent を割く。ローカル・Docker・SSH・serverless で動く。MIT。週間で約4,300★。</p>
+      <p>agentic-awesome-skills は、コーディングエージェント向けの skill を集めた大規模な library である。各 skill は SKILL.md 1 枚で、pull request のレビューや DB 移行の計画といった<strong>作業の手順をエージェントに渡す</strong>。3,900 を超える skill を収め、ローカルの catalog から検索・比較して選ばせる AAS Core も試験的に備える。Claude Code・Codex・Cursor・Gemini CLI などに対応する。コードは MIT、文章は CC BY 4.0。週間で約3,200★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a></li>
+        <li><a href="https://github.com/sickn33/agentic-awesome-skills">sickn33/agentic-awesome-skills</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">MiniMax Code が少ないトークンでコーディングをこなす</h3>
+    <h3 class="article__headline">Google が Gemini API 向けの skill 集を出す</h3>
     <div class="article__body">
-      <p>MiniMax Code（mcode）は、MiniMax が出すコーディングエージェントと、その場で動く runtime を組み合わせた道具である。対話型の端末 UI、CI 向けの headless CLI、TypeScript・Python の SDK、エディタ用の ACP サーバを持つ。長い複数系統の作業をまとめる Bunny も付く。MiniMax のアカウントか、OpenAI・Anthropic・Gemini 互換の API 鍵で使う。技術報告は、<strong>先端の harness の質を57%少ないトークンで出せた</strong>と自称する。MIT。週間で約940★。</p>
+      <p>gemini-skills は、Google が出す Gemini API 向けの skill 集である。言語モデルは学習時点が古く新しい SDK を外しがちなので、<strong>正しい API コードを書かせるための文脈</strong>を skill として渡す。テキスト・関数呼び出し・埋め込みと RAG・リアルタイム音声・動画生成などを扱い、Python と TypeScript の SDK に対応する。Claude Code・Cursor・Codex などから使える。公式に支援される製品ではないと断る。Apache-2.0。週間で約2,400★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/MiniMax-AI/minimax-code">MiniMax-AI/minimax-code</a></li>
+        <li><a href="https://github.com/google-gemini/gemini-skills">google-gemini/gemini-skills</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Decepticon が攻撃の連鎖を自動で回す</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>openai/plugins が Codex 向けの見本と市場を広げる</h3>
     <div class="article__body">
-      <p>Decepticon は、偵察・侵入・権限昇格・横展開・C2 までの攻撃の連鎖を自動で回す自律型のレッドチームエージェントである。kill-chain の段階ごとに専門エージェントを置き、隔離した Kali Linux の中の tmux でツールを走らせる。端末 CLI・MCP サーバ・Python SDK を持ち、Claude Code や Codex からも呼べる。各作戦は<strong>所有者の承認を得た対象から始める前提</strong>で、README は書面の許可なしに使うなと断る。XBOW の検証で104問中102問に通ったと自称する。Apache-2.0。週間で約8,300★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/BitterSecurity/Decepticon">BitterSecurity/Decepticon</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">エージェントの記憶と文脈を扱う</h2>
-
-  <article class="article">
-    <h3 class="article__headline">Hindsight がエージェントに学ぶ記憶を持たせる</h3>
-    <div class="article__body">
-      <p>Hindsight は、会話の履歴をなぞるだけでなく、時間とともに学ぶことを狙うエージェント向けの記憶の仕組みである。記憶は隔離した bank に、世界の事実・経験・観察・心的モデルとして整理する。情報を貯める retain、<strong>意味・語・グラフ・時間で引く recall</strong>、既存の記憶を深く分析する reflect の三つの操作を持つ。Docker・pip・Helm で self-host でき、REST と MCP の口を出す。既存の OpenAI・Anthropic 呼び出しに記憶を足す wrapper もある。MIT。週間で約6,100★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/hindsightai/hindsight">hindsightai/hindsight</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">context-mode がツール出力を文脈の外に逃がす</h3>
-    <div class="article__body">
-      <p>context-mode は、コーディングエージェントのツール出力を文脈の窓から外す、手元で動く無料のプラグインである。ファイル読み・コマンド結果・取得したページは<strong>ローカルのサンドボックスで実行</strong>し、全文は手元の SQLite の全文検索に索引する。エージェントには求めた分だけを返す。10KB 以上の出力で中央値99.4%のバイト削減を自称する。Claude Code・Codex・Gemini CLI など11のエージェントに対応する。ライセンスは source-available の Elastic License 2.0。週間で約6,500★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/mksglu/context-mode">mksglu/context-mode</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">手元の PC で大きなモデルを動かす</h2>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>magnitude が GPU・RAM・SSD にモデルを分けて載せる</h3>
-    <div class="article__body">
-      <p>magnitude は、GPU の VRAM・システム RAM・SSD にモデルを層をまたいで分けて載せ、ふつうの Mac や PC で大きなモデルを動かす推論エンジンである。sparse な mixture-of-experts を前提に、<strong>よく使う expert を速い層に残し</strong>残りを SSD から読む。チップに合わせて kernel を調整し、speculative decoding の drafter とも組み合わせる。OpenAI 互換の API を持ち、Apple Silicon・NVIDIA・AMD・Intel・CPU で動く。Apache-2.0。週間で約5,800★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/magnitudedev/magnitude">magnitudedev/magnitude</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>basalt が NVIDIA Blackwell 向けの推論エンジンを広げる</h3>
-    <div class="article__body">
-      <p>basalt は、NVIDIA Blackwell の GPU で大規模言語モデルを動かすローカルの推論エンジンである。Linux と Windows の x64、Arm64 の DGX Spark・RTX Spark に対応する。VRAM に収まらない expert を<strong>システム RAM に逃がせ</strong>、expert ごとに量子化の bit を変える STQ-Trellis で VRAM と RAM を節約する。サーバは OpenAI・Anthropic 互換の API を出し、一部モデルは画像や動画も読む。環境を点検する basalt doctor を備える。MIT。週間で約2,500★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/jesdga95/basalt">jesdga95/basalt</a></li>
-      </ul>
-    </details>
-  </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">エージェントに足す skill とプラグイン</h2>
-
-  <article class="article">
-    <h3 class="article__headline">ponytail がエージェントに最小限のコードだけ書かせる</h3>
-    <div class="article__body">
-      <p>ponytail は、コーディングエージェントに向けた prompt 式の skill である。タスクに要るコードだけを書き、<strong>新しく書く前に既存のコード・標準ライブラリ・依存を確かめる</strong>よう促す。説明文は「部屋で一番怠惰な上級開発者のように考えさせる」とうたう。Claude Code・Codex・Cursor などに入れると、差分を見る /ponytail-review、repo 全体を順位付けする /ponytail-audit、先送りした借りを追う /ponytail-debt などのコマンドが増える。見た目は冗談めくが実際に動く道具である。MIT。週間で約7,100★。</p>
-    </div>
-    <details class="article__sources">
-      <summary>出典（1）</summary>
-      <ul>
-        <li><a href="https://github.com/DietrichGebert/ponytail">DietrichGebert/ponytail</a></li>
-      </ul>
-    </details>
-  </article>
-
-  <article class="article">
-    <h3 class="article__headline">OpenAI が Codex 向けプラグインの見本と市場を出す</h3>
-    <div class="article__body">
-      <p>openai/plugins は、OpenAI のコーディングエージェント Codex 向けに、<strong>プラグインの見本と作り方をまとめた</strong> repo である。各プラグインは plugins/&lt;名前&gt;/ に置き、.codex-plugin/plugin.json の manifest を要る。skill・MCP・コマンド・hook・素材を任意で足せる。既定の一覧と、API 鍵でログインする利用者向けの一覧という二つの marketplace 索引を持つ。Figma からのデザイン変換、Notion、iOS・Web アプリ作成などの例を収める。週間で約2,200★。</p>
+      <p>openai/plugins は、OpenAI のコーディングエージェント Codex 向けに、プラグインの見本と作り方をまとめた repo である。各プラグインは manifest を持ち、skill・MCP・コマンド・hook・素材を足せる。<strong>既定と API 鍵ログイン向けの二つの marketplace 索引</strong>を持ち、Figma からのデザイン変換や Notion 連携、アプリ作成などの例を収める。週間で約2,400★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -162,9 +72,9 @@
   </article>
 
   <article class="article">
-    <h3 class="article__headline">Claude Code の使いこなしを集めた指針集が伸びる</h3>
+    <h3 class="article__headline"><span class="article__badge">続報</span>claude-code-best-practice が指針を集め7.5万★に育つ</h3>
     <div class="article__body">
-      <p>claude-code-best-practice は、Anthropic のコーディングツール Claude Code を使いこなすための<strong>実践・助言・見本を集めた</strong> repo である。subagent・コマンド・skill・hook・MCP・設定・記憶・文脈管理といった中核の概念を扱う。Research→Plan→Execute→Review→Ship のような開発の流れや、Codex・Gemini と併せて使う例も載せる。Claude Code の作者や Anthropic の社員、利用者からの助言も集める。MIT。週間で約2,300★。</p>
+      <p>claude-code-best-practice は、Anthropic のコーディングツール Claude Code を使いこなすための実践・助言・見本を集めた repo である。subagent・コマンド・skill・hook・MCP・記憶・文脈管理といった中核の概念を扱う。Research→Plan→Execute→Review→Ship の開発の流れや、Codex・Gemini と併せて使う例も載せる。<strong>累計で7.5万★</strong>を超える。MIT。週間で約3,800★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
@@ -173,59 +83,166 @@
       </ul>
     </details>
   </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">エージェントに新しい作業をさせる道具</h2>
 
   <article class="article">
-    <h3 class="article__headline">khazix-skills が日々使う AI skill を7個まとめる</h3>
+    <h3 class="article__headline">cinetic がコードから launch 動画を作らせる</h3>
     <div class="article__body">
-      <p>khazix-skills は、作者が毎日使うという AI skill を7個集めたオープンソースの詰め合わせである。主な assistant から他のツールを呼ぶ agent-cast、曖昧な着想を目標の指示書に変える leader、ディスク使用を調べる storage-analyzer、AI ニュースを集める aihot、文書と記憶を同期する neat-freak、長文の調査報告を作る hv-analysis、作者の文体で記事を書く khazix-writer を収める。<strong>開いた Agent Skills 規格</strong>に沿い、Claude Code・Codex ほか40以上に対応する。MIT。週間で約950★。</p>
+      <p>cinetic は、コーディングエージェントに向けた motion design の skill である。launch 映像・機能デモ・説明動画の指示を渡すと、<strong>台本づくりから作画・音に合わせた編集・書き出しの確認まで</strong>を Studio が助ける。できあがるのは完成した映像と、それを直せるソースコードである。動画基盤 Remotion の上に作り、Python と FFmpeg で動く。npx か Claude Code・Codex の plugin で入れる。MIT。週間で約9,500★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/KKKKhazix/khazix-skills">KKKKhazix/khazix-skills</a></li>
+        <li><a href="https://github.com/Leonxlnx/cinetic">Leonxlnx/cinetic</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">Salesforce が公式のエージェント skill 集を出す</h3>
+    <h3 class="article__headline">reverse-api-engineer が Web サイトを型付き API に変える</h3>
     <div class="article__body">
-      <p>sf-skills は、Salesforce 上でアプリを作るためのエージェント skill・プラグイン・見本アプリを集めた公式の repo である。Agentforce のエージェント、Lightning アプリ、Flow、Apex、SOQL、LWC、権限セットなどを扱う skill を収める。自然言語の依頼から<strong>Salesforce アプリを組んで配置する</strong>使い方を想定し、Agentforce Vibes に最適化しつつ skill 対応の AI ツールで使える。各 skill は SKILL.md を中心に scripts や references を持つ。Apache-2.0。週間で約500★。</p>
+      <p>reverse-api-engineer は、Web サイトを型付きの API クライアントに作り変えるツールである。ブラウザがサイトを開く間の通信を捕まえ、<strong>使われている endpoint から AI にクライアントを書かせる</strong>。自分でブラウザを操っても、AI に自動で操らせてもよい。Python・TypeScript・Go など10言語に出力でき、CLI や MCP サーバも併せて作れる。Claude Code・Codex・Cursor などに対応する。生成物は手元で動くので実行前の確認が要る。MIT。週間で約3,400★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/forcedotcom/sf-skills">forcedotcom/sf-skills</a></li>
+        <li><a href="https://github.com/kalil0321/reverse-api-engineer">kalil0321/reverse-api-engineer</a></li>
       </ul>
     </details>
   </article>
 </section>
 
 <section class="topic">
-  <h2 class="topic__title">チャットと情報をまとめる基盤</h2>
+  <h2 class="topic__title">Rust 製のネイティブアプリが相次ぐ</h2>
 
   <article class="article">
-    <h3 class="article__headline">LangBot が各種チャットアプリで AI エージェントを動かす</h3>
+    <h3 class="article__headline">Argus が Rust 製の Windows タスクマネージャを出す</h3>
     <div class="article__body">
-      <p>LangBot は、チャットアプリの中で AI エージェントを動かすオープンソースの基盤である。Discord・Telegram・Slack・LINE・WeChat・QQ・Lark・DingTalk などにつなぎ、<strong>知識ベースを使って問い合わせや定型の依頼、顧客対応に答える</strong>。OpenAI・Claude・Gemini・DeepSeek やローカルの Ollama、Dify・Coze・n8n・Langflow といった既存のアプリとも組み合わせる。視覚的なワークフロー、プラグイン、MCP 連携、管理用の Web 画面を備える。Apache-2.0。週間で約4,400★。</p>
+      <p>Argus は、Windows のタスクマネージャを置き換える無料のアプリである。Rust で書き、Windows の API を直に叩き、画面は GPUI Kit で作る。プロセスをアプリ別・ツリー・一覧で見て、<strong>ファイルを掴むプロセスや port と接続の対応</strong>を調べ、接続を切れる。コア別の CPU・温度・電力や、最大30日の使用履歴も持つ。常駐アイコンや大域ホットキーを備え、読み取り専用の MCP も任意で出す。AGPL-3.0。週間で約1.2万★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/langbot-app/LangBot">langbot-app/LangBot</a></li>
+        <li><a href="https://github.com/Ray-lea/Argus">Ray-lea/Argus</a></li>
       </ul>
     </details>
   </article>
 
   <article class="article">
-    <h3 class="article__headline">worldmonitor が世界情勢を一枚の地図でまとめる</h3>
+    <h3 class="article__headline">rune が自前描画の Rust 製 UI フレームワークを出す</h3>
     <div class="article__body">
-      <p>worldmonitor は、世界の動きをまとめて見るオープンソースのダッシュボードである。選別したニュースと OSINT のフィード、AI が作る要約、<strong>紛争・海運・航空・市場・サイバー・気候の live な地図の層</strong>を集める。国ごとの不安定さの指数や金融の追跡も持つ。無料の Web アプリ、Tauri のデスクトップアプリ、端末の画面（npx worldmonitor）、各言語の SDK、Docker での self-host を用意し、REST API と MCP サーバも出す。ソースは AGPL-3.0 で、商用ライセンスも選べる。週間で約3,400★。</p>
+      <p>rune は、Rust で書く GPU 描画の UI フレームワークである。macOS・Windows・Linux・iOS・Android・Web に対応し、<strong>描画・テキスト・レイアウト・バネの動きを自前で持つ</strong>。プラットフォームの UI 部品には頼らない。画面を PNG に出し要素木を吐き、入力を台本で流す headless 実行ができ、エージェントが自分の仕事を確かめられる。足場作りや hot-reload の CLI を備える。まだ pre-release で、pull request は受けず issue で受ける。MIT。週間で約3,400★。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://github.com/koala73/worldmonitor">koala73/worldmonitor</a></li>
+        <li><a href="https://github.com/anomalyco/rune">anomalyco/rune</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">anarlog が会議の記録を手元だけで文字に起こす</h3>
+    <div class="article__body">
+      <p>anarlog は、会議の音声を手元で文字に起こす local-first のメモアプリである。<strong>会議にボットを入れず、端末側で音声を捕まえる</strong>。Whisper などで端末内で書き起こし、要約や質問応答は持ち込みの API 鍵で動かす。メモと書き起こしはローカルの SQLite に置き、Markdown で出せる。Rust と GPUI 2.0 で作ったネイティブアプリで、起動時間とメモリを前版より大きく削ったという。CLI と MCP サーバも持つ。MIT。週間で約3,800★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/fastrepl/anarlog">fastrepl/anarlog</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">AI を試し、AI で攻めるセキュリティ</h2>
+
+  <article class="article">
+    <h3 class="article__headline">NVIDIA の garak が LLM の弱点を探すスキャナを出す</h3>
+    <div class="article__body">
+      <p>garak は、NVIDIA が出す LLM 向けの脆弱性スキャナである。LLM を組んだアプリを<strong>望まない形で失敗させられるか</strong>を調べる。幻覚・情報漏れ・prompt injection・脱獄・毒性など190 を超える probe を持ち、generator・probe・detector・buff を組み合わせて動く。Hugging Face・Ollama・商用 API・REST/WebSocket を相手にできる。結果は OWASP LLM Top 10 などの分類で整理する。Apache-2.0。週間で約2,500★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/NVIDIA/garak">NVIDIA/garak</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">hexstrike-ai が AI に150超のセキュリティツールを回させる</h3>
+    <div class="article__body">
+      <p>hexstrike-ai は、AI アシスタントをセキュリティツールにつなぐ MCP サーバである。Nmap・Nuclei・SQLMap・Ghidra など150 を超えるツールを<strong>エージェント自身に走らせ</strong>、偵察・Web テスト・パスワード解析・バイナリ解析をこなす。bug bounty の workflow や CTF の solver など十数の自律エージェントを持つ。README の性能値は自称で未検証。強い権限を渡すため隔離環境で動かせと断る。MIT。週間で約2,100★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/0x4m4/hexstrike-ai">0x4m4/hexstrike-ai</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">AI の学習基盤と金融への応用</h2>
+
+  <article class="article">
+    <h3 class="article__headline">DeepSeek の 3FS が AI 学習向けの分散ファイルシステムを公開</h3>
+    <div class="article__body">
+      <p>3FS（Fire-Flyer File System）は、DeepSeek が出す AI 向けの分散ファイルシステムである。RDMA でつないだ多数の SSD をまとめ、<strong>データの置き場所を意識せず速い読み書き</strong>を与える。chain-replication で一貫性を保ち、メタデータは FoundationDB のような KV ストアに載せる。学習データの前処理・サンプルの無作為読み・checkpoint・推論の KVCache を支える。FUSE や user-space I/O の口を持つ。MIT。週間で約2,100★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/deepseek-ai/3FS">deepseek-ai/3FS</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">Vibe-Trading が自然言語から売買を試す取引エージェントを出す</h3>
+    <div class="article__body">
+      <p>Vibe-Trading は、HKUDS が出す AI エージェント型の取引基盤である。<strong>金融の問いを調査報告・動く backtest・紙上の運用に変える</strong>。価格や開示の分析、DCF や類似企業での評価、強気・弱気の委員会のような multi-agent の workflow を持つ。alpha 要因の検証やオプションの損益も扱う。利用者が決めた範囲で、対応する証券会社に live 発注もできる。Web・CLI・REST・MCP の口を出す。MIT。週間で約3,200★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/HKUDS/Vibe-Trading">HKUDS/Vibe-Trading</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">定番の大型 OSS も根強く伸びる</h2>
+
+  <article class="article">
+    <h3 class="article__headline">immich が自前で動かす写真管理の定番として伸び続ける</h3>
+    <div class="article__body">
+      <p>immich は、自分のサーバで動かす写真と動画の管理アプリである。Google フォトの代わりを狙う。<strong>携帯から自動で backup</strong> し、Web と携帯の双方で見られる。顔認識とクラスタリング、物体・顔・CLIP での検索、EXIF と地図の表示、アルバムや共有、RAW や Live Photo への対応を持つ。累計12万★を超える定番で、OAuth や API 鍵も使える。AGPL-3.0。週間で約2,200★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/immich-app/immich">immich-app/immich</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">openpilot が300車種超の運転支援を更新し続ける</h3>
+    <div class="article__body">
+      <p>openpilot は、市販車の運転支援を置き換える comma のオープンソースソフトである。README は「ロボティクスの OS」と称し、<strong>325車種超に対応</strong>すると書く。comma four などの専用機に入れて使う。安全にかかわるコードは C で書き、commit ごとのソフトとハードの試験や、10台で経路を再生する検証を回す。既定で走行データを comma のサーバに送るが切れる。研究用の alpha 品質だと断る。MIT。週間で約1,800★。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://github.com/commaai/openpilot">commaai/openpilot</a></li>
       </ul>
     </details>
   </article>
