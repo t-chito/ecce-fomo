@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>フロントエンドニュース — 2026年12月22日 | Ecce Fomo</title>
+<title>フロントエンドニュース — 2026年12月29日 | Ecce Fomo</title>
 <meta name="description" content="Consummatum est.">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ecce Fomo">
-<meta property="og:title" content="フロントエンドニュース — 2026年12月22日">
+<meta property="og:title" content="フロントエンドニュース — 2026年12月29日">
 <meta property="og:description" content="Consummatum est.">
 <meta property="og:image" content="https://t-chito.github.io/ecce-fomo/icon.png">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
     <header class="masthead">
       <h1 class="masthead__title"><a href="../">フロントエンドニュース</a></h1>
       <div class="masthead__meta">
-        <span>2026年12月22日（火）</span>
+        <span>2026年12月29日（火）</span>
         <span>過去1週間</span>
       </div>
     </header>
@@ -33,57 +33,30 @@
   <h2 class="topic__title">セキュリティ</h2>
 
   <article class="article">
-    <h3 class="article__headline"><span class="article__badge">続報</span>Next.js の12月セキュリティ修正が高深刻度5件を含む8件に対応</h3>
+    <h3 class="article__headline">Vite 開発サーバーの重大な脆弱性が悪用され CISA が対応を指示</h3>
     <div class="article__body">
-      <p>12 月 15 日、Next.js が 12 月のセキュリティ修正を公開した。対象は<strong>高深刻度 5 件・中深刻度 3 件の計 8 件</strong>で、修正版は v16.5.2（Active LTS）と v15.5.31（Maintenance LTS）。該当する依存を速やかに更新するよう促している。</p>
-      <p>今回から <strong>Proxy（ミドルウェア）のバイパスは脆弱性として扱わず</strong>、通常のバグとして修正する方針に変えた。Proxy は認可の境界ではなく、認可は Server Components や Route Handler などデータに近い層で行うべきだという考えによる。事前告知で数えていた 2 件はこの方針変更でバグに再分類され、今回のリリースから外れた。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>主な高深刻度の修正</th><th>識別子</th></tr></thead>
-          <tbody>
-            <tr><td>Server Action のリダイレクト連鎖で認証情報が外部へ漏れる</td><td>GHSA-4f2j-f7g9-g3gf</td></tr>
-            <tr><td>不正な <code>distDir</code> 設定で Server Action の暗号鍵など非公開成果物が露出</td><td>GHSA-rq6j-fh97-5944</td></tr>
-            <tr><td>ストリーミング Route Handler への HEAD 要求で無制限にメモリを確保</td><td>GHSA-88fg-wmqf-r2vf</td></tr>
-            <tr><td>細工した TIFF 画像で Image Optimization が停止</td><td>GHSA-8887-pcm3-cj28</td></tr>
-            <tr><td>極端なアスペクト比の PNG で Image Optimization が停止</td><td>GHSA-7v27-pfr2-q832</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p>Vite の開発サーバーに<strong>遠隔コード実行</strong>につながる重大な脆弱性（CVE-2026-140097、CVSS 9.1）が見つかり、12 月に入って実際の攻撃が確認された。ネットワークに公開した開発サーバーへ細工した要求を送ると、<code>server.fs.allow</code> の外のファイルを読み取り、サーバーを起動したユーザー権限でコードを実行できる。米 CISA は 12 月 11 日にこれを<strong>既知の悪用脆弱性</strong>として登録し、政府機関に 12 月 14 日までの対応を求めた。</p>
+      <p>影響を受けるのは <code>--host</code> や <code>server.host</code> で外部から到達可能にした開発サーバーに限られ、既定の localhost 束縛なら対象外である。修正は 6.4.6・7.3.8・8.1.7・8.2.6・8.3.7 などで既に出ている。該当バージョンへ更新するか、開発サーバーを外部に公開しない運用が求められる。</p>
     </div>
     <details class="article__sources">
       <summary>出典（2）</summary>
       <ul>
-        <li><a href="https://nextjs.org/blog/december-2026-security-release">December 2026 Security Release — nextjs.org（2026-12-15）</a></li>
-        <li><a href="https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026">Upcoming Next.js December Security Release — nextjs.org</a></li>
+        <li><a href="https://www.ox.security/blog/cve-2026-140097-critical-vite-dev-server-flaw-exploited-to-steal-developer-credentials/">CVE-2026-140097: Critical Vite Dev Server Flaw Exploited — ox.security</a></li>
+        <li><a href="https://corgea.com/research/cve-2026-140097-vite-dev-server-virtual-module-injection-exploited-december-2026">CVE-2026-140097 Vite Dev Server Virtual Module Injection Exploited — corgea.com</a></li>
       </ul>
     </details>
   </article>
-</section>
-
-<section class="topic">
-  <h2 class="topic__title">フレームワーク・ランタイム</h2>
 
   <article class="article">
-    <h3 class="article__headline">Bun 1.5 がネイティブ実行ファイル生成と型検査を標準搭載</h3>
+    <h3 class="article__headline">Node.js が HTTP/2 の重大な不具合など 17 件を一括修正</h3>
     <div class="article__body">
-      <p>12 月 18 日、JavaScript ランタイムの Bun が 1.5 を公開した。<code>bun compile</code> は TypeScript や JavaScript を npm パッケージごとネイティブの実行ファイルに変換する。型検査の <code>bun check</code>、リンタの <code>bun lint</code>（1,048 ルール）、フォーマッタの <code>bun fmt</code> を同梱し、追加インストールなしで使える。</p>
-      <p><code>bun test</code> は Vitest 向けに書かれたテストもそのまま実行でき、<code>Bun.serve()</code> は HTTP/2 に対応した。圧縮・画像処理・パーサなどの C/C++ 実装の多くを Rust に置き換えて高速化している。<code>Bun.serve()</code> と <code>bun build</code> が本番向けの既定に変わるなど、破壊的変更も含む。</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>項目</th><th>改善（公式計測）</th></tr></thead>
-          <tbody>
-            <tr><td>起動時間（Express サーバー）</td><td>従来比 3.5 倍速</td></tr>
-            <tr><td>メモリ使用（同）</td><td>39% 減</td></tr>
-            <tr><td>アイドル時の CPU</td><td>71〜91% 減</td></tr>
-            <tr><td>圧縮処理</td><td>gzip 約 5 倍速 / brotli 最大 30 倍速</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p>12 月 9 日、Node.js が 26・24・22 の各系統でセキュリティ修正を公開した。対象は<strong>17 件の脆弱性</strong>で、修正版は 26.15.0・24.24.0・22.24.0。最も深刻なのは HTTP/2 の解放後使用（CVE-2026-143941）で、匿名クライアントが送る 1 つのリセットフレームで、<code>respondWithFD()</code> を使ってファイルを配信するサーバーを停止させられる。</p>
+      <p>ほかに、DNS 名だけの証明書で IPv6 エンドポイントを認証してしまう TLS ホスト名検証の不備（CVE-2026-106072）や、<code>maxSessionMemory</code> の上限を超えられる HTTP/2 のメモリ計上の欠陥なども直した。サポートの切れた <strong>25 系には修正が出ない</strong>ため、保守対象の系統への移行が要る。</p>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://bun.com/blog/bun-v1.5">Bun v1.5 — bun.com（2026-12-18）</a></li>
+        <li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-security-releases">December 2026 Security Releases — nodejs.org（2026-12-09）</a></li>
       </ul>
     </details>
   </article>
@@ -93,15 +66,71 @@
   <h2 class="topic__title">エコシステム・ツール</h2>
 
   <article class="article">
-    <h3 class="article__headline">TypeScript 7.1 が安定版になり新しいコンパイラ API を追加</h3>
+    <h3 class="article__headline">State of JS 2026 で Vite が利用と満足の両首位に</h3>
     <div class="article__body">
-      <p>12 月 17 日、TypeScript 7.1 が正式な安定版になった。7.0 で Go 製のコンパイラに移行済みで、7.1 はそこで欠けていた<strong>プログラム的な API</strong> を追加する。API は <code>typescript/sync</code>・<code>typescript/async</code>・<code>typescript/fs</code>・<code>typescript/ast</code> に分かれ、仮想ファイルシステムや差分更新用のスナップショットに対応する。</p>
-      <p>型検査は 4 スレッドの <code>--noEmit</code> で全ベンチマークが速くなり、最大の mui-docs は 19.1 秒から 8.77 秒へ（約 2.2 倍）。メモリ使用も 26.6〜49.2% 減った。Vue・Svelte・Astro など単一ファイル形式向けのプラグイン（content mapper）も <code>--runExternalCode</code> 付きで使えるようになった。分配条件型の判定が厳格になり、既存コードで新たな型エラーが出る場合がある点には注意が要る。</p>
+      <p>年次調査 State of JavaScript 2026 の結果が公開された。回答者は 2,627 人で、調査期間は 11 月 5 日〜12 月 5 日。ビルドツール部門では <strong>Vite</strong> が利用率・満足度ともに首位となり、調査史上初めて「最も使われ、かつ最も好かれるライブラリ」になった。人気が複雑さを伴いがちな中で異例だと報告は述べている。</p>
+      <p>一方で <strong>webpack</strong> は利用率こそ高いものの、肯定的な感情を示す指標が -48% まで落ち込んだ。テスト分野では Vitest と Playwright が満足度で突出し、Playwright は利用率を前年から約 22 ポイント伸ばした。Jest は広く使われ続ける一方で満足度は頭打ちになっている。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ツール</th><th>利用率</th><th>満足度</th></tr></thead>
+          <tbody>
+            <tr><td>Vite</td><td>88.5%</td><td>97%</td></tr>
+            <tr><td>Vitest</td><td>75.1%</td><td>99%</td></tr>
+            <tr><td>Playwright</td><td>72.4%</td><td>95%</td></tr>
+            <tr><td>Jest</td><td>77.7%</td><td>54%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <details class="article__sources">
+      <summary>出典（2）</summary>
+      <ul>
+        <li><a href="https://2026.stateofjs.com/en-US/libraries/">State of JavaScript 2026: Libraries — 2026.stateofjs.com</a></li>
+        <li><a href="https://2026.stateofjs.com/en-US/">State of JavaScript 2026 — 2026.stateofjs.com</a></li>
+      </ul>
+    </details>
+  </article>
+
+  <article class="article">
+    <h3 class="article__headline">フレームワークは React 優位が続くも満足度の低下が目立つ</h3>
+    <div class="article__body">
+      <p>同じ調査のフロントエンドフレームワーク部門では、<strong>React</strong> が利用率で大きく首位を保つ一方、満足度は約 70% と、過去 10 回の調査で毎年下がり続けている。上位の顔ぶれは 4 年にわたり固定されており、安定が開発者の満足には必ずしもつながっていないと報告は指摘する。</p>
+      <p>メタフレームワークでは <strong>Next.js</strong> が利用率で最多（59.8%）ながら満足度は 49% にとどまり、肯定的な感情も負に転じた。対照的に Astro・TanStack Start・SvelteKit は高い満足度を得ている。回答者が挙げた不満の筆頭は「認知的な負荷の高さ」だった。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>フレームワーク</th><th>満足度</th></tr></thead>
+          <tbody>
+            <tr><td>Astro</td><td>95%</td></tr>
+            <tr><td>TanStack Start</td><td>90%</td></tr>
+            <tr><td>SvelteKit</td><td>89%</td></tr>
+            <tr><td>React</td><td>約 70%</td></tr>
+            <tr><td>Next.js</td><td>49%</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
     <details class="article__sources">
       <summary>出典（1）</summary>
       <ul>
-        <li><a href="https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/">Announcing TypeScript 7.1 — devblogs.microsoft.com（2026-12-17）</a></li>
+        <li><a href="https://2026.stateofjs.com/en-US/libraries/front-end-frameworks/">State of JavaScript 2026: Front-end Frameworks — 2026.stateofjs.com</a></li>
+      </ul>
+    </details>
+  </article>
+</section>
+
+<section class="topic">
+  <h2 class="topic__title">フレームワーク・ランタイム</h2>
+
+  <article class="article">
+    <h3 class="article__headline">Nuxt 5 の最初のアルファが公開、Vite でビルドを統合</h3>
+    <div class="article__body">
+      <p>12 月 15 日、<strong>Nuxt 5</strong> の最初のアルファ（v5.0.0-alpha.0）が公開され、続けて alpha.1 も出た。早期テスト向けで、バグや追加の破壊的変更が見込まれる。最大の変更はビルドの統合で、Vite の Environment API を使い、サーバー層の Nitro v3 も Vite の環境の一つとして構築されるようになった。</p>
+      <p>型付きルートが既定で有効になり、<code>navigateTo</code> や <code>NuxtLink</code>、<code>useRoute</code> がアプリのルートを型として認識する。サーバールートへの型付き fetch も生成された型を利用する。一方で<strong>サーバーの自動インポートは既定で無効</strong>になるなど、移行時に注意の要る変更も含む。</p>
+    </div>
+    <details class="article__sources">
+      <summary>出典（1）</summary>
+      <ul>
+        <li><a href="https://nuxt.com/changelog">Nuxt Changelog — nuxt.com</a></li>
       </ul>
     </details>
   </article>
